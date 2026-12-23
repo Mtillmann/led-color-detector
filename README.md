@@ -31,7 +31,10 @@ The code here is written from scratch and adds:
 2. Point it at the LEDs and hold it still.
 3. If colors are missing or wrong, move the brightness slider. LEDs keep their color best in a rather dark picture.
 
-To install it as an app, choose "Install app" or "Add to Home screen" in the browser's menu. After the first visit it also works without internet.
+## Install as an app
+
+The page is a PWA (progressive web app): choose "Install app" or "Add to Home screen" in the browser's menu.
+It then has its own icon, opens without the browser's address bar, and works without internet.
 
 ## Settings
 
