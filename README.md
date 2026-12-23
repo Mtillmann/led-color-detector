@@ -5,6 +5,20 @@ Made for people who are color blind. Runs entirely in the browser: https://mtill
 
 No picture leaves your device.
 
+## Original project
+
+This project is inspired by [Is that LED Red or Green?](https://www.isitredorgreen.com) by Greg Whitehead
+([source](https://github.com/grwhitehead/isitredorgreen)), which had the idea to label LEDs in the camera picture with simple color limits.
+The code here is written from scratch and adds:
+
+- orange and yellow, in addition to red, green and blue
+- color names as words with arrows, placed so that they do not overlap, instead of single letters on top of the LED
+- one label per LED, small reflections next to a bright light are ignored
+- on/off charts for blinking LEDs, which are followed while the camera moves
+- a darker picture if the camera supports it, so that LEDs keep their color, and a brightness slider
+- a choice of cameras with a recommendation
+- detection on the GPU with small shaders instead of OpenCV on the CPU
+
 ## What it shows
 
 - the color of each LED: red, orange, yellow, green or blue, or two names if the color is in between
@@ -72,8 +86,6 @@ All dependencies are stored in `vendor/`. To update one, replace its files.
 |---|---|---|
 | [Basecoat](https://basecoatui.com) | 1.5.1 | styles |
 | [htmx](https://htmx.org) | 2.0.11 | loading the settings dialog from `partials/` |
-
-The idea to find LEDs with simple color limits comes from [isitredorgreen.com](https://isitredorgreen.com) by Greg Whitehead.
 
 ## License
 
