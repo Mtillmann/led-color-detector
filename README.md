@@ -31,6 +31,8 @@ The code here is written from scratch and adds:
 2. Point it at the LEDs and hold it still.
 3. If colors are missing or wrong, move the brightness slider. LEDs keep their color best in a rather dark picture.
 
+To install it as an app, choose "Install app" or "Add to Home screen" in the browser's menu. After the first visit it also works without internet.
+
 ## Settings
 
 | Setting | Default | |
@@ -71,6 +73,8 @@ A second shader compares the edges of two pictures to measure how far the camera
 | `motion.js` | camera movement from the shader's result |
 | `points.js` | shows the tracking in the picture |
 | `layout.js` | places labels so that they do not overlap |
+| `manifest.webmanifest`, `icons/` | make the page installable as an app |
+| `sw.js` | keeps a copy of all files for use without internet; new files have to be added to its list |
 | `partials/` | content of the settings dialog |
 
 ## Development
