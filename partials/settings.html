@@ -1,0 +1,15 @@
+<h2>Settings</h2>
+<label class="label"><input type="checkbox" class="input" data-setting="charts"> Show charts for blinking LEDs</label>
+<label class="label"><input type="checkbox" class="input" data-setting="tracking"> Track the surroundings (only with charts, needs more power)</label>
+<label class="label"><input type="checkbox" class="input" data-setting="points"> Show the tracking in the picture</label>
+<label class="label"><input type="checkbox" class="input" data-setting="fps"> Show fps counter</label>
+<label class="label"><input type="checkbox" class="input" data-setting="stats"> Show performance</label>
+<label class="label" data-needs="brightness"><input type="checkbox" class="input" data-setting="slider"> Show brightness slider on the main screen</label>
+<label class="label" data-needs="brightness">Brightness <input type="range" data-brightness></label>
+<section>
+  <h3>Camera</h3>
+  <select class="select" data-cameras aria-label="Camera"></select>
+  <ul data-camera></ul>
+</section>
+<p><a href="https://github.com/Mtillmann/led-color-detector" target="_blank" rel="noopener">Source code on GitHub</a></p>
+<form method="dialog"><button class="btn">Done</button></form>

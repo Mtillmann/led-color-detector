@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LED Detector</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/basecoat/basecoat.min.css">
+<script src="vendor/htmx/htmx.min.js"></script>
+<style>
+  body { margin: 0; background: #000; color: #fff; font: 20px system-ui, sans-serif; }
+  video, canvas { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  #message { position: fixed; inset: 40% 1rem auto; text-align: center; }
+  #fps { white-space: pre; text-align: right; font-variant-numeric: tabular-nums; }
+  #fps { position: fixed; top: 0; right: 0; padding: .25rem .5rem; background: #000a; }
+  #brightness { position: fixed; inset: auto 0 0; display: flex; gap: 1rem; align-items: center; padding: 1rem 1rem 1.5rem; background: #000a; }
+  #brightness[hidden] { display: none; }
+  #brightness input { flex: 1; min-width: 0; height: 2.5rem; accent-color: #fff; }
+  #settings-button { position: fixed; top: .5rem; left: .5rem; }
+  #settings > div { gap: 1rem; }
+  #settings [data-brightness] { flex: 1; min-width: 0; height: 2.5rem; accent-color: #fff; }
+  #settings [hidden] { display: none; }
+  #settings section { display: grid; gap: .5rem; }
+  #settings section .select { width: 100%; }
+  #settings h3 { font-size: .875rem; font-weight: 600; }
+  #settings li { font-size: .875rem; }
+  #settings a { font-size: .875rem; text-decoration: underline; }
+  #settings h2 { font-size: 1.125rem; font-weight: 600; }
+</style>
+</head>
+<body>
+<video muted playsinline></video>
+<canvas></canvas>
+<p id="message" role="alert">Please allow the camera</p>
+<output id="fps"></output>
+<button type="button" id="settings-button" class="btn" data-variant="secondary" hx-get="partials/settings.html" hx-target="#settings > div">Settings</button>
+<dialog id="settings" class="dialog" aria-label="Settings"><div></div></dialog>
+<label id="brightness" hidden>Dark <input type="range" data-brightness aria-label="Brightness"> Bright</label>
+<script type="module">
+import { constraintsFor, openCamera, recommendCamera } from './camera.js';
+import { createGpu } from './gpu.js';
+import { createPoints, drawPoints } from './points.js';
+import { placeLabels } from './layout.js';
+import { HISTORY, createTracker, findLeds } from './leds.js';
+
+const canvas = document.querySelector('canvas'), video = document.querySelector('video'), message = document.querySelector('#message');
+const context = canvas.getContext('2d');
+const settings = { charts: false, fps: false, stats: false, slider: true, tracking: true, points: true, ...JSON.parse(localStorage.getItem('led-detector:settings')) };
+const track = createTracker(), followPoints = createPoints();
+let shown = [];
+let mirrored = false, analyze;
+
+let fps = 0;
+let brightness = null; // { min, max, step, value, set(value) }, null if the camera cannot do it
+
+/** Starts a bit darker, so that LEDs keep their color. */
+function setUpBrightness(track) {
+  const caps = track.getCapabilities?.() ?? {};
+  const name = ['exposureCompensation', 'brightness'].find((key) => caps[key]?.min < caps[key]?.max);
+  if (!name) return;
+  const { min, max } = caps[name];
+  let busy = false, again = false;
+  const apply = async () => {
+    again = busy;
+    if (busy) return;
+    busy = true;
+    try {
+      await track.applyConstraints({ ...constraintsFor(track.getSettings().deviceId), advanced: [{ [name]: control.value }] });
+      control.works = true;
+    } catch (error) {
+      control.works = false;
+      console.warn(error);
+    }
+    busy = false;
+    showCamera();
+    if (again) apply(); // the slider moved in the meantime
+  };
+  const stored = Number(localStorage.getItem('led-detector:brightness') ?? NaN);
+  const control = {
+    min, max, step: caps[name].step || 1,
+    // Cameras have different ranges
+    value: stored >= min && stored <= max ? stored : min + (max - min) * 0.1,
+    set(value) {
+      control.value = value;
+      localStorage.setItem('led-detector:brightness', value);
+      apply();
+    },
+  };
+  brightness = control;
+  apply();
+}
+
+async function showCameras() {
+  const select = document.querySelector('[data-cameras]');
+  if (!select || !navigator.mediaDevices) return;
+  const cameras = (await navigator.mediaDevices.enumerateDevices()).filter(({ kind }) => kind === 'videoinput');
+  const best = recommendCamera(cameras.map(({ label }) => label));
+  select.replaceChildren(...cameras.map(({ label, deviceId }, i) => new Option(`${label || `Camera ${i + 1}`}${i === best ? ' (recommended)' : ''}`, deviceId)));
+  select.value = video.srcObject?.getVideoTracks()[0].getSettings().deviceId;
+}
+
+/** What the camera can do, as text in the dialog. */
+function showCamera() {
+  const list = document.querySelector('[data-camera]');
+  if (!list) return;
+  const track = video.srcObject?.getVideoTracks()[0];
+  const { width, height } = track?.getSettings() ?? {};
+  const lines = !video.videoWidth ? ['✗ No picture from the camera'] : [
+    `${Math.max(width, height) >= 1280 ? '✓ Good' : '✗ Low'} resolution: ${width} × ${height}`,
+    fps >= 25 ? `✓ Smooth picture: ${fps} fps` : `✗ Slow picture: ${fps} fps, more light may help`,
+    !brightness ? '✗ Brightness cannot be changed' : brightness.works === false ? '✗ Changing the brightness failed' : '✓ Brightness can be changed',
+  ];
+  list.replaceChildren(...lines.map((line) => Object.assign(document.createElement('li'), { textContent: line })));
+}
+
+/** Brings the page and the dialog in line with the settings. */
+function showSettings() {
+  document.querySelector('#fps').hidden = !settings.fps && !settings.stats;
+  document.querySelector('#fps').style.fontSize = settings.stats ? '14px' : '';
+  document.querySelector('#brightness').hidden = !brightness || !settings.slider;
+  for (const input of document.querySelectorAll('[data-setting]')) input.checked = settings[input.dataset.setting];
+  // Without charts there is nothing to remember about LEDs that are off
+  for (const input of document.querySelectorAll('[data-setting=tracking]')) input.disabled = !settings.charts;
+  for (const input of document.querySelectorAll('[data-setting=points]')) input.disabled = !settings.charts || !settings.tracking;
+  for (const node of document.querySelectorAll('[data-needs=brightness]')) node.hidden = !brightness;
+  if (!brightness) return;
+  const { min, max, step, value } = brightness;
+  for (const slider of document.querySelectorAll('[data-brightness]')) Object.assign(slider, { min, max, step }).value = value;
+}
+
+document.addEventListener('input', ({ target }) => {
+  if (target.dataset.setting) {
+    settings[target.dataset.setting] = target.checked;
+    localStorage.setItem('led-detector:settings', JSON.stringify(settings));
+  } else if ('cameras' in target.dataset) {
+    settings.camera = target.value;
+    localStorage.setItem('led-detector:settings', JSON.stringify(settings));
+    start();
+  } else if ('brightness' in target.dataset) brightness.set(Number(target.value));
+  showSettings();
+});
+
+// The content of the dialog is loaded by htmx
+const dialog = document.querySelector('#settings');
+dialog.addEventListener('htmx:afterSwap', () => {
+  showSettings();
+  showCamera();
+  showCameras();
+  dialog.showModal();
+});
+showSettings();
+
+const counter = document.querySelector('#fps');
+let pictures = 0;
+let stats = { cpu: 0, gpu: 0, done: 0, skipped: 0 };
+setInterval(() => {
+  fps = pictures;
+  pictures = 0;
+  counter.textContent = `${fps} fps`;
+  if (settings.stats) {
+    // CPU: work of this page per picture, and its share of one core. GPU: from sending a picture to getting the result
+    const cpu = stats.cpu / (stats.done || 1), gpu = stats.gpu / (stats.done || 1);
+    counter.textContent += `\nCPU ${cpu.toFixed(1)} ms (${Math.round(stats.cpu / 10)}%)\nGPU ${gpu.toFixed(1)} ms\nskipped ${stats.skipped}\n${video.videoWidth} × ${video.videoHeight}`;
+  }
+  stats = { cpu: 0, gpu: 0, done: 0, skipped: 0 };
+  if (dialog.open) showCamera();
+}, 1000);
+
+function draw() {
+  // Once per camera picture, not once per screen refresh
+  if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(draw);
+  else requestAnimationFrame(draw);
+  if (!video.videoWidth) return;
+  pictures++;
+  const scale = Math.min(1, 960 / Math.max(video.videoWidth, video.videoHeight));
+  const width = Math.round(video.videoWidth * scale), height = Math.round(video.videoHeight * scale);
+  const time = performance.now();
+  const accepted = analyze(video, width, height, mirrored, settings.charts && settings.tracking ? shown : null, (result) => {
+    const ready = performance.now();
+    stats.gpu += ready - sent;
+    shown = track(findLeds(result), time, result.motion);
+    drawLabels(shown, time, width, height, settings.points ? followPoints(result, shown) : []);
+    stats.cpu += performance.now() - ready;
+    stats.done++;
+  });
+  const sent = performance.now();
+  stats.cpu += sent - time;
+  if (!accepted) stats.skipped++;
+}
+
+/** From a label to its LED. */
+function drawArrow({ x1, y1, x2, y2 }, size) {
+  const angle = Math.atan2(y2 - y1, x2 - x1), length = Math.hypot(x2 - x1, y2 - y1);
+  context.save();
+  context.translate(x1, y1);
+  context.rotate(angle);
+  context.beginPath();
+  context.moveTo(0, 0);
+  context.lineTo(length, 0);
+  context.moveTo(length - size * 0.4, -size * 0.35);
+  context.lineTo(length, 0);
+  context.lineTo(length - size * 0.4, size * 0.35);
+  for (const [color, width] of [['#000', size / 3], ['#fff', size / 8]]) {
+    context.strokeStyle = color;
+    context.lineWidth = width;
+    context.stroke();
+  }
+  context.restore();
+}
+
+/** The video is below the canvas, so only the labels have to be drawn. */
+function drawLabels(leds, now, width, height, points) {
+  if (canvas.width !== width || canvas.height !== height) Object.assign(canvas, { width, height });
+  context.clearRect(0, 0, width, height);
+  const size = 22 * Math.max(1, width / canvas.clientWidth); // readable on small screens, too
+  context.font = `bold ${size}px system-ui, sans-serif`;
+  context.textBaseline = 'middle';
+  const chart = size * 6;
+  drawPoints(context, points, size);
+  if (!settings.charts) {
+    // Without history: only what is on in this picture
+    leds = leds.filter((led) => led.samples.at(-1).on);
+    for (const led of leds) led.label = led.name;
+  }
+  for (const led of leds) {
+    led.textWidth = context.measureText(led.label).width;
+    led.chartWidth = led.blinking && settings.charts ? chart : 0;
+  }
+  for (const led of placeLabels(leds, width, height, size)) {
+    if (led.hidden) continue;
+    const { label, samples, chartWidth, textWidth, left, top, chartLeft } = led, w = led.width, boxHeight = led.height;
+    const textLeft = left + size * 0.3 + (chartLeft ? chart + size * 0.5 : 0);
+    drawArrow(led.arrow, size);
+    context.fillStyle = '#000';
+    context.fillRect(left, top, w, boxHeight);
+    context.fillStyle = '#fff';
+    context.fillText(label, textLeft, top + size * 0.75);
+    if (!chartWidth) continue;
+    // On is up, off is down; the newest is next to the text and moves away from it
+    context.strokeStyle = '#fff';
+    context.lineWidth = size / 9;
+    context.beginPath();
+    let level;
+    for (const { time, on } of samples) {
+      const age = chart * (now - time) / HISTORY, px = chartLeft ? textLeft - size * 0.5 - age : textLeft + textWidth + size * 0.5 + age, py = top + size * (on ? 0.35 : 1.05);
+      if (level !== undefined) context.lineTo(px, level);
+      context.lineTo(px, py);
+      level = py;
+    }
+    context.stroke();
+  }
+}
+
+/** Starts the chosen camera, or the rear one. */
+async function start() {
+  try {
+    analyze ??= createGpu();
+    // Phones can only open one camera at a time
+    for (const track of video.srcObject?.getTracks() ?? []) track.stop();
+    brightness = null;
+    const stream = video.srcObject = await openCamera(settings.camera);
+    const [track] = stream.getVideoTracks();
+    // Like a mirror, except for the rear camera of a phone
+    mirrored = track.getSettings().facingMode !== 'environment';
+    video.style.transform = mirrored ? 'scaleX(-1)' : '';
+    await video.play();
+    setUpBrightness(track);
+    message.hidden = true;
+  } catch (error) {
+    if (error.name === 'AbortError') return; // another camera was chosen in the meantime
+    message.textContent = `Does not work: ${error.message}`;
+    message.hidden = false;
+  }
+  showSettings();
+  showCamera();
+  showCameras();
+}
+
+await start();
+draw();
+</script>
+</body>
+</html>
