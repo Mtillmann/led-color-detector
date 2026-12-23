@@ -45,7 +45,7 @@ import { HISTORY, createTracker, findLeds } from './leds.js';
 
 const canvas = document.querySelector('canvas'), video = document.querySelector('video'), message = document.querySelector('#message');
 const context = canvas.getContext('2d');
-const settings = { charts: false, fps: false, stats: false, slider: true, tracking: true, points: true, ...JSON.parse(localStorage.getItem('led-detector:settings')) };
+const settings = { charts: false, fps: false, stats: false, slider: true, tracking: true, points: false, ...JSON.parse(localStorage.getItem('led-detector:settings')) };
 const track = createTracker(), followPoints = createPoints();
 let shown = [];
 let mirrored = false, analyze;

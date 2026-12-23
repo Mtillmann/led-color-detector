@@ -23,7 +23,7 @@ No picture leaves your device.
 |---|---|---|
 | Show charts for blinking LEDs | off | without charts, labels come and go immediately with the light |
 | Track the surroundings | on | finds blinking LEDs again after the camera moved; only works with charts |
-| Show the tracking in the picture | on | |
+| Show the tracking in the picture | off | |
 | Show fps counter | off | |
 | Show performance | off | time per picture on CPU and GPU, skipped pictures |
 | Show brightness slider on the main screen | on | |
