@@ -3,11 +3,16 @@ const VIDEO = { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ide
 /** Constraints for a camera, or for the rear camera if there is no id. */
 export const constraintsFor = (id) => ({ ...VIDEO, ...(id ? { deviceId: { exact: id } } : { facingMode: 'environment' }) });
 
-export async function openCamera(id) {
+export async function openCamera(id, tries = 4) {
   if (!navigator.mediaDevices) throw new Error('needs HTTPS or localhost');
   try {
     return await navigator.mediaDevices.getUserMedia({ video: constraintsFor(id) });
   } catch (error) {
+    // Another page or app may just be about to release the camera
+    if (error.name === 'NotReadableError' && tries > 1) {
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      return openCamera(id, tries - 1);
+    }
     // The chosen camera may be gone
     if (!id || !['OverconstrainedError', 'NotFoundError'].includes(error.name)) throw error;
     return navigator.mediaDevices.getUserMedia({ video: constraintsFor() });

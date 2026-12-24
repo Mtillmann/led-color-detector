@@ -255,13 +255,26 @@ function drawLabels(leds, now, width, height, points) {
 }
 
 /** Starts the chosen camera, or the rear one. */
+function stop() {
+  for (const track of video.srcObject?.getTracks() ?? []) track.stop();
+  video.srcObject = null;
+}
+
+let starts = 0;
 async function start() {
+  const current = ++starts;
+  // Phones can only open one camera at a time, so a hidden page must not keep it from others
+  stop();
+  if (document.hidden) return;
   try {
     analyze ??= createGpu();
-    // Phones can only open one camera at a time
-    for (const track of video.srcObject?.getTracks() ?? []) track.stop();
     brightness = null;
-    const stream = video.srcObject = await openCamera(settings.camera);
+    const stream = await openCamera(settings.camera);
+    if (current !== starts) { // hidden or started again in the meantime
+      for (const track of stream.getTracks()) track.stop();
+      return;
+    }
+    video.srcObject = stream;
     const [track] = stream.getVideoTracks();
     // Like a mirror, except for the rear camera of a phone
     mirrored = track.getSettings().facingMode !== 'environment';
@@ -270,7 +283,7 @@ async function start() {
     setUpBrightness(track);
     message.hidden = true;
   } catch (error) {
-    if (error.name === 'AbortError') return; // another camera was chosen in the meantime
+    if (current !== starts || error.name === 'AbortError') return; // another camera was chosen in the meantime
     message.textContent = `Does not work: ${error.message}`;
     message.hidden = false;
   }
@@ -280,6 +293,7 @@ async function start() {
 }
 
 navigator.serviceWorker?.register('sw.js').catch(console.error);
+document.addEventListener('visibilitychange', start);
 await start();
 draw();
 </script>
