@@ -1,0 +1,4 @@
+---
+# GitHub Pages fills in the commit when it publishes the page
+---
+{{ site.github.build_revision }}

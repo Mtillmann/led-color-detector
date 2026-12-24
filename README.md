@@ -78,6 +78,7 @@ A second shader compares the edges of two pictures to measure how far the camera
 | `layout.js` | places labels so that they do not overlap |
 | `manifest.webmanifest`, `icons/` | make the page installable as an app |
 | `sw.js` | keeps a copy of all files for use without internet; new files have to be added to its list |
+| `version.txt` | GitHub Pages puts the commit into it, for the version in the settings dialog |
 | `partials/` | content of the settings dialog |
 
 ## Development

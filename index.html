@@ -27,6 +27,7 @@
   #settings section .select { width: 100%; }
   #settings h3 { font-size: .875rem; font-weight: 600; }
   #settings li { font-size: .875rem; }
+  #settings [data-version] { font-size: .875rem; }
   #settings a { font-size: .875rem; text-decoration: underline; }
   #settings h2 { font-size: 1.125rem; font-weight: 600; }
 </style>
@@ -117,6 +118,29 @@ function showCamera() {
 }
 
 /** Brings the page and the dialog in line with the settings. */
+/** Remembers since when this device has the current version. */
+async function checkVersion() {
+  const key = 'led-detector:version';
+  const response = await fetch('version.txt', { cache: 'no-cache' });
+  const commit = response.ok ? (await response.text()).trim() : '';
+  if (/^[0-9a-f]{40}$/.test(commit) && commit !== JSON.parse(localStorage.getItem(key))?.commit) {
+    localStorage.setItem(key, JSON.stringify({ commit, time: Date.now() }));
+  }
+  showVersion();
+}
+
+function showVersion() {
+  const node = document.querySelector('[data-version]'), version = JSON.parse(localStorage.getItem('led-detector:version'));
+  if (!node) return;
+  if (!version) return node.textContent = 'Version: local copy';
+  const { commit, time } = version;
+  const link = Object.assign(document.createElement('a'), {
+    href: `https://github.com/Mtillmann/led-color-detector/commit/${commit}`, target: '_blank', rel: 'noopener', textContent: commit.slice(0, 7),
+  });
+  const date = new Date(time).toLocaleString('en', { dateStyle: 'medium', timeStyle: 'short', hour12: false });
+  node.replaceChildren('Version ', link, `, on this device since ${date}`);
+}
+
 function showSettings() {
   document.querySelector('#fps').hidden = !settings.fps && !settings.stats;
   document.querySelector('#fps').style.fontSize = settings.stats ? '14px' : '';
@@ -146,6 +170,7 @@ document.addEventListener('input', ({ target }) => {
 // The content of the dialog is loaded by htmx
 const dialog = document.querySelector('#settings');
 dialog.addEventListener('htmx:afterSwap', () => {
+  showVersion();
   showSettings();
   showCamera();
   showCameras();
@@ -294,6 +319,7 @@ async function start() {
 
 navigator.serviceWorker?.register('sw.js').catch(console.error);
 document.addEventListener('visibilitychange', start);
+checkVersion().catch(console.error);
 await start();
 draw();
 </script>
