@@ -40,7 +40,9 @@ void main() {
       // Very bright and colored, or darker but with a pure color, which hardly anything but a light has.
       // Skin and wood in the dark are rather pure, too, so red to yellow needs more light
       float pure = high == c.r ? 120.0 : 60.0;
-      if (!(high >= 200.0 / 255.0 && low <= high / 2.0) && !(high >= pure / 255.0 && low <= high * 0.12)) continue;
+      // In between, the brighter it is, the paler it may be: yellow LEDs are often neither very bright nor very pure
+      float pale = high >= 200.0 / 255.0 ? 0.5 : mix(0.12, 0.3, clamp((high * 255.0 - 120.0) / 80.0, 0.0, 1.0));
+      if (high < pure / 255.0 || low > high * pale) continue;
       float hue = 60.0 * (high == c.r ? (c.g - c.b) / (high - low) : high == c.g ? (c.b - c.r) / (high - low) + 2.0 : (c.r - c.g) / (high - low) + 4.0);
       if (hue >= 330.0) hue -= 360.0;
       if (hue < group.x || hue >= group.y) continue;
