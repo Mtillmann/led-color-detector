@@ -39,7 +39,6 @@
   "Version: local copy": "版本：本地副本",
   "Version {commit}, on this device since {date}": "版本 {commit}，自 {date} 起在此设备上",
   "Say the colors aloud": "朗读颜色",
-  "Tap the screen to turn on the sound": "点按屏幕以开启声音",
   "This browser cannot speak": "此浏览器不支持语音朗读",
   "Mute": "静音"
 }

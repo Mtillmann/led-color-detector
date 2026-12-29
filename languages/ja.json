@@ -39,7 +39,6 @@
   "Version: local copy": "バージョン: ローカルコピー",
   "Version {commit}, on this device since {date}": "バージョン {commit}、この端末では {date} から",
   "Say the colors aloud": "色を読み上げる",
-  "Tap the screen to turn on the sound": "画面をタップすると音声が有効になります",
   "This browser cannot speak": "このブラウザは読み上げに対応していません",
   "Mute": "ミュート"
 }

@@ -406,13 +406,10 @@ let starts = 0;
 function soundAllowed() {
   return navigator.userActivation?.hasBeenActive ?? true;
 }
-function askForSound() {
+function prepareSound() {
   if (!settings.speech || !canSpeak || soundAllowed()) return;
-  message.textContent = t('Tap the screen to turn on the sound');
-  message.hidden = false;
   document.addEventListener('click', () => {
     speechSynthesis.speak(new SpeechSynthesisUtterance('')); // iPhones need this once during the tap
-    message.hidden = true;
   }, { once: true });
 }
 function showSpeechError() {
@@ -449,7 +446,7 @@ async function start() {
     await video.play();
     setUpBrightness(track);
     message.hidden = true;
-    askForSound();
+    prepareSound();
     keepAwake();
   } catch (error) {
     if (current !== starts || error.name === 'AbortError') return; // another camera was chosen in the meantime
