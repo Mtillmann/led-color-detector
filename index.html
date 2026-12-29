@@ -87,9 +87,12 @@ let mirrored = false, analyze;
 
 const muteButton = document.querySelector('#mute-button');
 let muted = false;
-muteButton.addEventListener('click', () => {
-  muted = !muted;
+function setMuted(value) {
+  muted = value;
   muteButton.ariaPressed = String(muted);
+}
+muteButton.addEventListener('click', () => {
+  setMuted(!muted);
   if (muted) stopSpeaking();
 });
 
@@ -413,9 +416,11 @@ function prepareSound() {
   if (!settings.speech || !canSpeak || soundAllowed()) return;
   const notice = document.querySelector('#notice');
   notice.hidden = false;
+  setMuted(true);
   document.addEventListener('click', () => {
     speechSynthesis.speak(new SpeechSynthesisUtterance('')); // iPhones need this once during the tap
     notice.hidden = true;
+    setMuted(false);
   }, { once: true });
 }
 function showSpeechError() {
