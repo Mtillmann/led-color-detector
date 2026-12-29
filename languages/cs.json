@@ -1,6 +1,6 @@
 {
-  "LEDs": "LED",
-  "Display": "Zobrazení",
+  "General": "Obecné",
+  "Advanced": "Pokročilé",
   "Info": "Info",
   "Language": "Jazyk",
   "Automatic": "Automaticky",

@@ -1,6 +1,6 @@
 {
-  "LEDs": "مصابيح LED",
-  "Display": "العرض",
+  "General": "عام",
+  "Advanced": "متقدم",
   "Info": "معلومات",
   "Language": "اللغة",
   "Automatic": "تلقائي",

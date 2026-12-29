@@ -1,6 +1,6 @@
 {
-  "LEDs": "LED'er",
-  "Display": "Visning",
+  "General": "Generelt",
+  "Advanced": "Avanceret",
   "Info": "Info",
   "Language": "Sprog",
   "Automatic": "Automatisk",

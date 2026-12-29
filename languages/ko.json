@@ -1,6 +1,6 @@
 {
-  "LEDs": "LED",
-  "Display": "표시",
+  "General": "일반",
+  "Advanced": "고급",
   "Info": "정보",
   "Language": "언어",
   "Automatic": "자동",

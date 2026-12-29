@@ -1,6 +1,6 @@
 {
-  "LEDs": "LED",
-  "Display": "Schermo",
+  "General": "Generale",
+  "Advanced": "Altro",
   "Info": "Info",
   "Language": "Lingua",
   "Automatic": "Automatico",

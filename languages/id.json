@@ -1,6 +1,6 @@
 {
-  "LEDs": "LED",
-  "Display": "Tampilan",
+  "General": "Umum",
+  "Advanced": "Lanjutan",
   "Info": "Info",
   "Language": "Bahasa",
   "Automatic": "Otomatis",

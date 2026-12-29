@@ -1,6 +1,6 @@
 {
-  "LEDs": "LED",
-  "Display": "显示",
+  "General": "常规",
+  "Advanced": "高级",
   "Info": "信息",
   "Language": "语言",
   "Automatic": "自动",

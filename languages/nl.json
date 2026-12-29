@@ -1,6 +1,6 @@
 {
-  "LEDs": "Leds",
-  "Display": "Weergave",
+  "General": "Algemeen",
+  "Advanced": "Extra",
   "Info": "Info",
   "Language": "Taal",
   "Automatic": "Automatisch",

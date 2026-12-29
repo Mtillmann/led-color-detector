@@ -1,6 +1,6 @@
 {
-  "LEDs": "Lysdioder",
-  "Display": "Visning",
+  "General": "Generelt",
+  "Advanced": "Avansert",
   "Info": "Info",
   "Language": "Språk",
   "Automatic": "Automatisk",

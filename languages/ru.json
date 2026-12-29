@@ -1,6 +1,6 @@
 {
-  "LEDs": "Диоды",
-  "Display": "Экран",
+  "General": "Общие",
+  "Advanced": "Ещё",
   "Info": "Инфо",
   "Language": "Язык",
   "Automatic": "Автоматически",

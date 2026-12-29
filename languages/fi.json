@@ -1,6 +1,6 @@
 {
-  "LEDs": "Ledit",
-  "Display": "Näyttö",
+  "General": "Yleiset",
+  "Advanced": "Lisää",
   "Info": "Tietoja",
   "Language": "Kieli",
   "Automatic": "Automaattinen",

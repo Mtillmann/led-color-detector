@@ -1,6 +1,6 @@
 {
-  "LEDs": "LED",
-  "Display": "表示",
+  "General": "一般",
+  "Advanced": "詳細",
   "Info": "情報",
   "Language": "言語",
   "Automatic": "自動",
