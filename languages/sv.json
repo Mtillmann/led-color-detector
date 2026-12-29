@@ -40,5 +40,6 @@
   "Version {commit}, on this device since {date}": "Version {commit}, på den här enheten sedan {date}",
   "Say the colors aloud": "Läs upp färgerna",
   "Tap the screen to turn on the sound": "Tryck på skärmen för att slå på ljudet",
-  "This browser cannot speak": "Den här webbläsaren kan inte tala"
+  "This browser cannot speak": "Den här webbläsaren kan inte tala",
+  "Mute": "Stäng av ljudet"
 }

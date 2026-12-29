@@ -51,6 +51,11 @@ export function speak(texts, onError) {
   next();
 }
 
+export function stopSpeaking() {
+  queue = [];
+  speechSynthesis.cancel();
+}
+
 function next() {
   if (busy || !queue.length) return;
   busy = true;
