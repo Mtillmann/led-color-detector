@@ -39,6 +39,7 @@
   "Version: local copy": "Versio: paikallinen kopio",
   "Version {commit}, on this device since {date}": "Versio {commit}, tällä laitteella {date} alkaen",
   "Say the colors aloud": "Sano värit ääneen",
+  "Tap the screen to turn on the sound": "Ota ääni käyttöön napauttamalla näyttöä",
   "This browser cannot speak": "Tämä selain ei osaa puhua",
   "Mute": "Mykistä"
 }

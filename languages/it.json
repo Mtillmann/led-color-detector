@@ -39,6 +39,7 @@
   "Version: local copy": "Versione: copia locale",
   "Version {commit}, on this device since {date}": "Versione {commit}, su questo dispositivo dal {date}",
   "Say the colors aloud": "Leggi i colori ad alta voce",
+  "Tap the screen to turn on the sound": "Tocca lo schermo per attivare l’audio",
   "This browser cannot speak": "Questo browser non può parlare",
   "Mute": "Disattiva audio"
 }
