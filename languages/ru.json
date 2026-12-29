@@ -17,7 +17,7 @@
   "this browser has no WebGL2": "в этом браузере нет WebGL2",
   "Settings": "Настройки",
   "Done": "Готово",
-  "Show charts for blinking LEDs": "Показывать графики мигающих диодов",
+  "Show charts for blinking LEDs": "Показывать графики мигающих светодиодов",
   "Track the surroundings (only with charts, needs more power)": "Отслеживать окружение (только с графиками, расходует больше энергии)",
   "Show the tracking in the picture": "Показывать отслеживание на изображении",
   "Show fps counter": "Показывать кадры в секунду",

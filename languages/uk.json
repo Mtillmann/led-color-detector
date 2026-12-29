@@ -17,7 +17,7 @@
   "this browser has no WebGL2": "у цьому браузері немає WebGL2",
   "Settings": "Налаштування",
   "Done": "Готово",
-  "Show charts for blinking LEDs": "Показувати графіки блимання діодів",
+  "Show charts for blinking LEDs": "Показувати графіки блимання світлодіодів",
   "Track the surroundings (only with charts, needs more power)": "Відстежувати оточення (лише з графіками, споживає більше енергії)",
   "Show the tracking in the picture": "Показувати відстеження на зображенні",
   "Show fps counter": "Показувати кадри за секунду",

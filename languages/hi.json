@@ -33,7 +33,7 @@
   "Slow picture: {fps} fps, more light may help": "धीमी तस्वीर: {fps} fps, ज़्यादा रोशनी से मदद मिल सकती है",
   "Brightness can be changed": "चमक बदली जा सकती है",
   "Brightness cannot be changed": "चमक नहीं बदली जा सकती",
-  "Changing the brightness failed": "चमक बदलना विफल रहा",
+  "Changing the brightness failed": "चमक नहीं बदली जा सकी",
   "skipped {count}": "छोड़े गए {count}",
   "Source code on GitHub": "GitHub पर सोर्स कोड",
   "Version: local copy": "संस्करण: स्थानीय कॉपी",
