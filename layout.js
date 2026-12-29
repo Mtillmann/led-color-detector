@@ -20,11 +20,12 @@ function linesCross(a, b) {
 
 /**
  * Finds a free place for every label. leds: [{ x, y, textWidth, chartWidth }], chartWidth is 0 without a chart.
+ * area: where labels may be, { left, top, right, bottom }.
  * The word is centered below the LED if possible, the chart is right of it or, if that does not fit, left of it.
  * Neither labels nor arrows cover each other or other LEDs.
  * Sets arrow { x1, y1, x2, y2 }, left, top, width, height and chartLeft (true if the chart is left of the word) on each LED.
  */
-export function placeLabels(leds, width, height, size) {
+export function placeLabels(leds, area, size) {
   const h = size * 1.4, gap = size * 0.2, padding = size * 0.3, placed = [];
   const hits = (a, b) => a.left < b.left + b.width + gap && b.left < a.left + a.width + gap && a.top < b.top + b.height + gap && b.top < a.top + a.height + gap;
   // Labels must not cover any LED
@@ -48,7 +49,7 @@ export function placeLabels(leds, width, height, size) {
         }
       }
     }
-    const free = (place) => place.left >= 0 && place.left + place.width <= width && place.top >= 0 && place.top + h <= height
+    const free = (place) => place.left >= area.left && place.left + place.width <= area.right && place.top >= area.top && place.top + h <= area.bottom
       && ![...placed, ...lights].some((other) => hits(place, other))
       && !lights.some((light, i) => leds[i] !== led && lineHitsBox(place.arrow, light, gap))
       && !placed.some((other) => lineHitsBox(place.arrow, other, size * 0.35) || lineHitsBox(other.arrow, place, size * 0.35) || linesCross(place.arrow, other.arrow));
