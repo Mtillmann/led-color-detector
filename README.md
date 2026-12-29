@@ -5,7 +5,7 @@ Made for people who are color blind. Runs entirely in the browser: https://mtill
 
 No picture leaves your device.
 
-The app uses the language of your device: English, German, French, Spanish, Italian, Portuguese, Dutch or Polish.
+The app uses the language of your device. It knows English, German, French, Spanish, Italian, Portuguese, Dutch, Polish, Swedish, Danish, Norwegian, Finnish, Turkish, Russian, Ukrainian, Czech, Arabic, Hindi, Indonesian, Vietnamese, Chinese, Japanese, and Korean.
 You can also choose the language in the settings.
 
 ## Original project
@@ -74,7 +74,8 @@ A second shader compares the edges of two pictures to measure how far the camera
 |---|---|
 | `index.html` | page, settings and drawing |
 | `camera.js` | opens and recommends cameras |
-| `i18n.js` | texts in all languages |
+| `i18n.js` | picks the language and translates |
+| `languages/` | texts in every language |
 | `gpu.js` | shaders |
 | `leds.js` | finds LEDs, follows them and notices blinking; contains the color limits |
 | `motion.js` | camera movement from the shader's result |

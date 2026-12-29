@@ -63,7 +63,7 @@
 <script type="module">
 import { constraintsFor, openCamera, recommendCamera } from './camera.js';
 import { createGpu } from './gpu.js';
-import { language, t, translate } from './i18n.js';
+import { direction, language, t, translate } from './i18n.js';
 import { createPoints, drawPoints } from './points.js';
 import { placeLabels } from './layout.js';
 import { HISTORY, createTracker, findLeds } from './leds.js';
@@ -217,6 +217,7 @@ document.addEventListener('input', ({ target }) => {
 // The content of the dialog is loaded by htmx
 const dialog = document.querySelector('#settings');
 dialog.addEventListener('htmx:afterSwap', () => {
+  dialog.dir = direction;
   translate(dialog);
   showVersion();
   showSettings();
@@ -239,7 +240,7 @@ dialog.addEventListener('click', ({ target }) => {
 dialog.addEventListener('keydown', ({ target, key }) => {
   if (!target.matches('[role=tab]') || !['ArrowLeft', 'ArrowRight'].includes(key)) return;
   const tabs = [...dialog.querySelectorAll('[role=tab]')];
-  const next = tabs.at((tabs.indexOf(target) + (key === 'ArrowRight' ? 1 : -1)) % tabs.length);
+  const next = tabs.at((tabs.indexOf(target) + ((key === 'ArrowRight') === (direction === 'ltr') ? 1 : -1)) % tabs.length);
   showTab(next);
   next.focus();
 });
