@@ -8,6 +8,31 @@ No picture leaves your device.
 The app uses the language of your device. It knows English, German, French, Spanish, Italian, Portuguese, Dutch, Polish, Swedish, Danish, Norwegian, Finnish, Turkish, Russian, Ukrainian, Czech, Arabic, Hindi, Indonesian, Vietnamese, Chinese, Japanese, and Korean.
 You can also choose the language in the settings.
 
+## In other languages
+
+- Deutsch: **LED-Farberkenner**. Richte die Kamera auf ein Gerät und lies die Farbe seiner Status-LEDs als Text. Für farbenblinde Menschen.
+- Français: **Détecteur de couleur de LED**. Pointez la caméra vers un appareil et lisez la couleur de ses voyants LED sous forme de texte. Pour les personnes daltoniennes.
+- Español: **Detector de color de LED**. Apunta la cámara a un aparato y lee como texto el color de sus LED de estado. Para personas daltónicas.
+- Italiano: **Rilevatore di colore dei LED**. Punta la fotocamera su un dispositivo e leggi come testo il colore dei suoi LED di stato. Per persone daltoniche.
+- Português: **Detector de cor de LEDs**. Aponte a câmera para um aparelho e leia em texto a cor dos LEDs de status. Para pessoas daltônicas.
+- Nederlands: **Led-kleurherkenner**. Richt de camera op een apparaat en lees de kleur van de statusleds als tekst. Voor kleurenblinde mensen.
+- Polski: **Wykrywacz kolorów diod LED**. Skieruj kamerę na urządzenie i odczytaj kolor jego diod jako tekst. Dla daltonistów.
+- Svenska: **Färgdetektor för lysdioder**. Rikta kameran mot en enhet och läs färgen på dess lysdioder som text. För färgblinda.
+- Dansk: **LED-farvedetektor**. Ret kameraet mod en enhed, og læs farven på dens LED'er som tekst. Til farveblinde.
+- Norsk: **Fargedetektor for lysdioder**. Rett kameraet mot en enhet og les fargen på lysdiodene som tekst. For fargeblinde.
+- Suomi: **Ledien väritunnistin**. Suuntaa kamera laitteeseen ja lue sen merkkiledien väri tekstinä. Värisokeille.
+- Türkçe: **LED renk algılayıcı**. Kamerayı bir cihaza tutun ve durum LED'lerinin rengini metin olarak okuyun. Renk körü kişiler için.
+- Русский: **Определитель цвета светодиодов**. Наведите камеру на устройство и прочитайте цвет его индикаторов в виде текста. Для людей с дальтонизмом.
+- Українська: **Визначник кольору світлодіодів**. Наведіть камеру на пристрій і прочитайте колір його індикаторів у вигляді тексту. Для людей із дальтонізмом.
+- Čeština: **Detektor barev LED**. Namiřte kameru na zařízení a přečtěte si barvu jeho stavových LED jako text. Pro barvoslepé.
+- العربية: **كاشف ألوان مصابيح LED**. وجّه الكاميرا نحو جهاز واقرأ لون مصابيح الحالة فيه كنص. للأشخاص المصابين بعمى الألوان.
+- हिन्दी: **LED रंग पहचानकर्ता**. कैमरे को किसी डिवाइस की ओर करें और उसकी स्टेटस LED का रंग टेक्स्ट में पढ़ें। कलर ब्लाइंड लोगों के लिए।
+- Bahasa Indonesia: **Pendeteksi warna LED**. Arahkan kamera ke perangkat dan baca warna LED statusnya sebagai teks. Untuk orang buta warna.
+- Tiếng Việt: **Nhận diện màu đèn LED**. Hướng camera vào thiết bị và đọc màu đèn LED trạng thái dưới dạng chữ. Dành cho người mù màu.
+- 中文: **LED 颜色识别器**. 将摄像头对准设备，即可以文字形式读出状态指示灯的颜色。为色盲人士设计。
+- 日本語: **LED カラー検出器**. カメラを機器に向けると、ステータス LED の色を文字で読めます。色覚特性のある方のために。
+- 한국어: **LED 색상 감지기**. 카메라로 기기를 비추면 상태 LED의 색을 글자로 읽을 수 있습니다. 색맹인 분들을 위한 앱입니다.
+
 ## Original project
 
 This project is inspired by [Is that LED Red or Green?](https://www.isitredorgreen.com) by Greg Whitehead
