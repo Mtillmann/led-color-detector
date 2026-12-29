@@ -6,6 +6,7 @@ Made for people who are color blind. Runs entirely in the browser: https://mtill
 No picture leaves your device.
 
 The app uses the language of your device: English, German, French, Spanish, Italian, Portuguese, Dutch or Polish.
+You can also choose the language in the settings.
 
 ## Original project
 

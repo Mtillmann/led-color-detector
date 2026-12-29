@@ -1,16 +1,43 @@
 <h2>Settings</h2>
-<label class="label"><input type="checkbox" class="input" data-setting="charts"> Show charts for blinking LEDs</label>
-<label class="label"><input type="checkbox" class="input" data-setting="tracking"> Track the surroundings (only with charts, needs more power)</label>
-<label class="label"><input type="checkbox" class="input" data-setting="points"> Show the tracking in the picture</label>
-<label class="label"><input type="checkbox" class="input" data-setting="fps"> Show fps counter</label>
-<label class="label"><input type="checkbox" class="input" data-setting="stats"> Show performance</label>
-<label class="label" data-needs="brightness"><input type="checkbox" class="input" data-setting="slider"> Show brightness slider on the main screen</label>
-<label class="label" data-needs="brightness">Brightness <input type="range" data-brightness></label>
-<section>
-  <h3>Camera</h3>
-  <select class="select" data-cameras aria-label="Camera"></select>
-  <ul data-camera></ul>
-</section>
-<p><a href="https://github.com/Mtillmann/led-color-detector" target="_blank" rel="noopener">Source code on GitHub</a></p>
-<p data-version></p>
+<div class="tabs">
+  <div role="tablist" aria-label="Settings">
+    <button type="button" role="tab" id="tab-leds" aria-controls="panel-leds" aria-selected="true">LEDs</button>
+    <button type="button" role="tab" id="tab-display" aria-controls="panel-display" aria-selected="false" tabindex="-1">Display</button>
+    <button type="button" role="tab" id="tab-camera" aria-controls="panel-camera" aria-selected="false" tabindex="-1">Camera</button>
+    <button type="button" role="tab" id="tab-info" aria-controls="panel-info" aria-selected="false" tabindex="-1">Info</button>
+  </div>
+  <div role="tabpanel" id="panel-leds" aria-labelledby="tab-leds">
+    <label class="label"><input type="checkbox" class="input" data-setting="charts"> Show charts for blinking LEDs</label>
+    <label class="label"><input type="checkbox" class="input" data-setting="tracking"> Track the surroundings (only with charts, needs more power)</label>
+    <label class="label"><input type="checkbox" class="input" data-setting="points"> Show the tracking in the picture</label>
+  </div>
+  <div role="tabpanel" id="panel-display" aria-labelledby="tab-display" hidden>
+    <section>
+      <h3>Language</h3>
+      <select class="select" data-language aria-label="Language">
+        <option value="">Automatic</option>
+        <option value="en">English</option>
+        <option value="de">Deutsch</option>
+        <option value="fr">Français</option>
+        <option value="es">Español</option>
+        <option value="it">Italiano</option>
+        <option value="pt">Português</option>
+        <option value="nl">Nederlands</option>
+        <option value="pl">Polski</option>
+      </select>
+    </section>
+    <label class="label" data-needs="brightness"><input type="checkbox" class="input" data-setting="slider"> Show brightness slider on the main screen</label>
+    <label class="label"><input type="checkbox" class="input" data-setting="fps"> Show fps counter</label>
+    <label class="label"><input type="checkbox" class="input" data-setting="stats"> Show performance</label>
+  </div>
+  <div role="tabpanel" id="panel-camera" aria-labelledby="tab-camera" hidden>
+    <select class="select" data-cameras aria-label="Camera"></select>
+    <ul data-camera></ul>
+    <label class="label" data-needs="brightness">Brightness <input type="range" data-brightness></label>
+  </div>
+  <div role="tabpanel" id="panel-info" aria-labelledby="tab-info" hidden>
+    <p><a href="https://github.com/Mtillmann/led-color-detector" target="_blank" rel="noopener">Source code on GitHub</a></p>
+    <p data-version></p>
+  </div>
+</div>
 <form method="dialog"><button class="btn">Done</button></form>

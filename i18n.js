@@ -2,6 +2,11 @@ const LANGUAGES = ['de', 'fr', 'es', 'it', 'pt', 'nl', 'pl'];
 
 // English text: the same in the languages above, in that order
 const TEXTS = {
+  'LEDs': ['LEDs', 'LED', 'LED', 'LED', 'LEDs', 'Leds', 'Diody'],
+  'Display': ['Anzeige', 'Affichage', 'Pantalla', 'Schermo', 'Tela', 'Weergave', 'Ekran'],
+  'Info': ['Info', 'Infos', 'Info', 'Info', 'Info', 'Info', 'Info'],
+  'Language': ['Sprache', 'Langue', 'Idioma', 'Lingua', 'Idioma', 'Taal', 'Język'],
+  'Automatic': ['Automatisch', 'Automatique', 'Automático', 'Automatico', 'Automático', 'Automatisch', 'Automatycznie'],
   'Red': ['Rot', 'Rouge', 'Rojo', 'Rosso', 'Vermelho', 'Rood', 'Czerwony'],
   'Orange': ['Orange', 'Orange', 'Naranja', 'Arancione', 'Laranja', 'Oranje', 'Pomarańczowy'],
   'Yellow': ['Gelb', 'Jaune', 'Amarillo', 'Giallo', 'Amarelo', 'Geel', 'Żółty'],
@@ -40,8 +45,10 @@ const TEXTS = {
   'Version {commit}, on this device since {date}': ['Version {commit}, auf diesem Gerät seit {date}', 'Version {commit}, sur cet appareil depuis le {date}', 'Versión {commit}, en este dispositivo desde el {date}', 'Versione {commit}, su questo dispositivo dal {date}', 'Versão {commit}, neste dispositivo desde {date}', 'Versie {commit}, op dit apparaat sinds {date}', 'Wersja {commit}, na tym urządzeniu od {date}'],
 };
 
-/** The first language of the device that exists here, otherwise English. */
-export const language = navigator.languages.map((name) => name.slice(0, 2).toLowerCase()).find((name) => name === 'en' || LANGUAGES.includes(name)) ?? 'en';
+const chosen = JSON.parse(localStorage.getItem('led-detector:settings'))?.language;
+
+/** The language from the settings, or the first language of the device that exists here, otherwise English. */
+export const language = chosen || (navigator.languages.map((name) => name.slice(0, 2).toLowerCase()).find((name) => name === 'en' || LANGUAGES.includes(name)) ?? 'en');
 const column = LANGUAGES.indexOf(language);
 
 /** Translates an English text and fills in its {values}. */

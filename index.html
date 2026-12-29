@@ -32,9 +32,12 @@
   [data-brightness]::-webkit-slider-thumb { appearance: none; box-sizing: border-box; width: var(--knob); height: var(--knob); border: 2px solid #fff; border-radius: 50%; background: #000; }
   [data-brightness]::-moz-range-thumb { box-sizing: border-box; width: var(--knob); height: var(--knob); border: 2px solid #fff; border-radius: 50%; background: #000; }
   #settings > div { gap: 1rem; }
-  #settings [hidden] { display: none; }
+  #settings [hidden] { display: none !important; }
   #settings section { display: grid; gap: .5rem; }
-  #settings section .select { width: 100%; }
+  #settings .select { width: 100%; }
+  #settings [role=tablist] { width: 100%; }
+  #settings [role=tab] { flex: 1; }
+  #settings [role=tabpanel] { display: grid; gap: 1rem; align-content: start; min-height: 15rem; padding-top: .5rem; }
   #settings h3 { font-size: .875rem; font-weight: 600; }
   #settings li { font-size: .875rem; }
   #settings [data-version] { font-size: .875rem; }
@@ -182,6 +185,7 @@ function showSettings() {
   document.querySelector('#fps').hidden = !settings.fps && !settings.stats;
   document.querySelector('#brightness').hidden = !brightness || !settings.slider;
   for (const input of document.querySelectorAll('[data-setting]')) input.checked = settings[input.dataset.setting];
+  for (const select of document.querySelectorAll('[data-language]')) select.value = settings.language ?? '';
   // Without charts there is nothing to remember about LEDs that are off
   for (const input of document.querySelectorAll('[data-setting=tracking]')) input.disabled = !settings.charts;
   for (const input of document.querySelectorAll('[data-setting=points]')) input.disabled = !settings.charts || !settings.tracking;
@@ -195,6 +199,10 @@ document.addEventListener('input', ({ target }) => {
   if (target.dataset.setting) {
     settings[target.dataset.setting] = target.checked;
     localStorage.setItem('led-detector:settings', JSON.stringify(settings));
+  } else if ('language' in target.dataset) {
+    settings.language = target.value;
+    localStorage.setItem('led-detector:settings', JSON.stringify(settings));
+    location.reload();
   } else if ('cameras' in target.dataset) {
     settings.camera = target.value;
     localStorage.setItem('led-detector:settings', JSON.stringify(settings));
@@ -217,6 +225,24 @@ dialog.addEventListener('htmx:afterSwap', () => {
   dialog.showModal();
 });
 showSettings();
+
+function showTab(tab) {
+  for (const other of dialog.querySelectorAll('[role=tab]')) {
+    other.ariaSelected = String(other === tab);
+    other.tabIndex = other === tab ? 0 : -1;
+    document.getElementById(other.getAttribute('aria-controls')).hidden = other !== tab;
+  }
+}
+dialog.addEventListener('click', ({ target }) => {
+  if (target.matches('[role=tab]')) showTab(target);
+});
+dialog.addEventListener('keydown', ({ target, key }) => {
+  if (!target.matches('[role=tab]') || !['ArrowLeft', 'ArrowRight'].includes(key)) return;
+  const tabs = [...dialog.querySelectorAll('[role=tab]')];
+  const next = tabs.at((tabs.indexOf(target) + (key === 'ArrowRight' ? 1 : -1)) % tabs.length);
+  showTab(next);
+  next.focus();
+});
 
 const counter = document.querySelector('#fps');
 const MINUTE = 60;
