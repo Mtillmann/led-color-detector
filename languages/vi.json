@@ -37,5 +37,8 @@
   "skipped {count}": "bỏ qua {count}",
   "Source code on GitHub": "Mã nguồn trên GitHub",
   "Version: local copy": "Phiên bản: bản sao cục bộ",
-  "Version {commit}, on this device since {date}": "Phiên bản {commit}, trên thiết bị này từ {date}"
+  "Version {commit}, on this device since {date}": "Phiên bản {commit}, trên thiết bị này từ {date}",
+  "Say the colors aloud": "Đọc to màu sắc",
+  "Tap the screen to turn on the sound": "Chạm vào màn hình để bật âm thanh",
+  "This browser cannot speak": "Trình duyệt này không thể đọc thành tiếng"
 }

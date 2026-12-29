@@ -37,5 +37,8 @@
   "skipped {count}": "пропущено {count}",
   "Source code on GitHub": "Исходный код на GitHub",
   "Version: local copy": "Версия: локальная копия",
-  "Version {commit}, on this device since {date}": "Версия {commit}, на этом устройстве с {date}"
+  "Version {commit}, on this device since {date}": "Версия {commit}, на этом устройстве с {date}",
+  "Say the colors aloud": "Произносить цвета вслух",
+  "Tap the screen to turn on the sound": "Коснитесь экрана, чтобы включить звук",
+  "This browser cannot speak": "Этот браузер не умеет говорить"
 }

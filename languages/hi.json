@@ -37,5 +37,8 @@
   "skipped {count}": "छोड़े गए {count}",
   "Source code on GitHub": "GitHub पर सोर्स कोड",
   "Version: local copy": "संस्करण: स्थानीय कॉपी",
-  "Version {commit}, on this device since {date}": "संस्करण {commit}, इस डिवाइस पर {date} से"
+  "Version {commit}, on this device since {date}": "संस्करण {commit}, इस डिवाइस पर {date} से",
+  "Say the colors aloud": "रंग बोलकर बताएँ",
+  "Tap the screen to turn on the sound": "आवाज़ चालू करने के लिए स्क्रीन पर टैप करें",
+  "This browser cannot speak": "यह ब्राउज़र बोल नहीं सकता"
 }

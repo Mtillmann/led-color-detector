@@ -37,5 +37,8 @@
   "skipped {count}": "ohitettu {count}",
   "Source code on GitHub": "Lähdekoodi GitHubissa",
   "Version: local copy": "Versio: paikallinen kopio",
-  "Version {commit}, on this device since {date}": "Versio {commit}, tällä laitteella {date} alkaen"
+  "Version {commit}, on this device since {date}": "Versio {commit}, tällä laitteella {date} alkaen",
+  "Say the colors aloud": "Sano värit ääneen",
+  "Tap the screen to turn on the sound": "Ota ääni käyttöön napauttamalla näyttöä",
+  "This browser cannot speak": "Tämä selain ei osaa puhua"
 }

@@ -7,6 +7,8 @@
     <button type="button" role="tab" id="tab-info" aria-controls="panel-info" aria-selected="false" tabindex="-1">Info</button>
   </div>
   <div role="tabpanel" id="panel-leds" aria-labelledby="tab-leds">
+    <label class="label" data-needs="speech"><input type="checkbox" class="input" data-setting="speech"> Say the colors aloud</label>
+    <p data-speech-error hidden>This browser cannot speak</p>
     <label class="label"><input type="checkbox" class="input" data-setting="charts"> Show charts for blinking LEDs</label>
     <label class="label"><input type="checkbox" class="input" data-setting="tracking"> Track the surroundings (only with charts, needs more power)</label>
     <label class="label"><input type="checkbox" class="input" data-setting="points"> Show the tracking in the picture</label>

@@ -37,5 +37,8 @@
   "skipped {count}": "overgeslagen {count}",
   "Source code on GitHub": "Broncode op GitHub",
   "Version: local copy": "Versie: lokale kopie",
-  "Version {commit}, on this device since {date}": "Versie {commit}, op dit apparaat sinds {date}"
+  "Version {commit}, on this device since {date}": "Versie {commit}, op dit apparaat sinds {date}",
+  "Say the colors aloud": "Kleuren voorlezen",
+  "Tap the screen to turn on the sound": "Tik op het scherm om het geluid aan te zetten",
+  "This browser cannot speak": "Deze browser kan niet spreken"
 }

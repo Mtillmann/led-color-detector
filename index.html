@@ -67,13 +67,14 @@ import { direction, language, t, translate } from './i18n.js';
 import { createPoints, drawPoints } from './points.js';
 import { placeLabels } from './layout.js';
 import { HISTORY, createTracker, findLeds } from './leds.js';
+import { canSpeak, createAnnouncer, speak } from './speech.js';
 
 const canvas = document.querySelector('canvas'), video = document.querySelector('video'), message = document.querySelector('#message');
 const context = canvas.getContext('2d');
 document.documentElement.lang = language;
 translate(document.body);
-const settings = { charts: false, fps: false, stats: false, slider: true, tracking: true, points: false, ...JSON.parse(localStorage.getItem('led-detector:settings')) };
-const track = createTracker(), followPoints = createPoints();
+const settings = { charts: false, fps: false, stats: false, slider: true, tracking: true, points: false, speech: false, ...JSON.parse(localStorage.getItem('led-detector:settings')) };
+const track = createTracker(), followPoints = createPoints(), announce = createAnnouncer((words) => speak(words, showSpeechError));
 let shown = [];
 let mirrored = false, analyze;
 
@@ -189,6 +190,7 @@ function showSettings() {
   // Without charts there is nothing to remember about LEDs that are off
   for (const input of document.querySelectorAll('[data-setting=tracking]')) input.disabled = !settings.charts;
   for (const input of document.querySelectorAll('[data-setting=points]')) input.disabled = !settings.charts || !settings.tracking;
+  for (const node of document.querySelectorAll('[data-needs=speech]')) node.hidden = !canSpeak;
   for (const node of document.querySelectorAll('[data-needs=brightness]')) node.hidden = !brightness;
   if (!brightness) return;
   const { min, max, step, value } = brightness;
@@ -199,6 +201,10 @@ document.addEventListener('input', ({ target }) => {
   if (target.dataset.setting) {
     settings[target.dataset.setting] = target.checked;
     localStorage.setItem('led-detector:settings', JSON.stringify(settings));
+    if (target.dataset.setting === 'speech') {
+      if (target.checked) speak(['Say the colors aloud'], showSpeechError); // so that one hears whether it works
+      keepAwake();
+    }
   } else if ('language' in target.dataset) {
     settings.language = target.value;
     localStorage.setItem('led-detector:settings', JSON.stringify(settings));
@@ -334,6 +340,7 @@ function drawLabels(leds, now, width, height, points) {
   const cutX = (width - canvas.clientWidth / zoom) / 2, cutY = (height - canvas.clientHeight / zoom) / 2;
   const area = { left: cutX, top: cutY, right: width - cutX, bottom: height - cutY };
   leds = leds.filter(({ x, y }) => x >= area.left && x <= area.right && y >= area.top && y <= area.bottom);
+  if (settings.speech && soundAllowed()) announce(leds, now);
   area.bottom -= document.querySelector('#bar').offsetHeight / zoom;
   const size = 22 * Math.max(1, 1 / zoom); // readable on small screens, too
   context.font = `bold ${size}px system-ui, sans-serif`;
@@ -382,6 +389,32 @@ function stop() {
 }
 
 let starts = 0;
+/** Browsers only speak after the page was tapped once. */
+function soundAllowed() {
+  return navigator.userActivation?.hasBeenActive ?? true;
+}
+function askForSound() {
+  if (!settings.speech || !canSpeak || soundAllowed()) return;
+  message.textContent = t('Tap the screen to turn on the sound');
+  message.hidden = false;
+  document.addEventListener('click', () => {
+    speechSynthesis.speak(new SpeechSynthesisUtterance('')); // iPhones need this once during the tap
+    message.hidden = true;
+  }, { once: true });
+}
+function showSpeechError() {
+  for (const node of document.querySelectorAll('[data-speech-error]')) node.hidden = false;
+}
+
+/** With speech the phone can stand somewhere, so its screen must not turn off: that would stop the camera. */
+let awake;
+async function keepAwake() {
+  awake?.release();
+  awake = null;
+  if (!settings.speech || document.hidden) return;
+  awake = await navigator.wakeLock?.request('screen').catch(() => null); // e.g. refused when the battery is low
+}
+
 async function start() {
   const current = ++starts;
   // Phones can only open one camera at a time, so a hidden page must not keep it from others
@@ -403,6 +436,8 @@ async function start() {
     await video.play();
     setUpBrightness(track);
     message.hidden = true;
+    askForSound();
+    keepAwake();
   } catch (error) {
     if (current !== starts || error.name === 'AbortError') return; // another camera was chosen in the meantime
     message.textContent = t('Does not work: {reason}', { reason: t(error.message) });

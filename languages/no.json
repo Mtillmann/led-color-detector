@@ -37,5 +37,8 @@
   "skipped {count}": "hoppet over {count}",
   "Source code on GitHub": "Kildekode på GitHub",
   "Version: local copy": "Versjon: lokal kopi",
-  "Version {commit}, on this device since {date}": "Versjon {commit}, på denne enheten siden {date}"
+  "Version {commit}, on this device since {date}": "Versjon {commit}, på denne enheten siden {date}",
+  "Say the colors aloud": "Les opp fargene",
+  "Tap the screen to turn on the sound": "Trykk på skjermen for å slå på lyden",
+  "This browser cannot speak": "Denne nettleseren kan ikke snakke"
 }

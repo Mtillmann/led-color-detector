@@ -68,6 +68,7 @@ It then has its own icon, opens without the browser's address bar, and works wit
 
 | Setting | Default | |
 |---|---|---|
+| Say the colors aloud | off | says "Green" when a light goes on and "Green, Green, Green" when it starts to blink, e.g. to hear whether pairing worked; keeps the screen on |
 | Show charts for blinking LEDs | off | without charts, labels come and go immediately with the light |
 | Track the surroundings | on | finds blinking LEDs again after the camera moved; only works with charts |
 | Show the tracking in the picture | off | |
@@ -100,6 +101,7 @@ A second shader compares the edges of two pictures to measure how far the camera
 | `index.html` | page, settings and drawing |
 | `camera.js` | opens and recommends cameras |
 | `i18n.js` | picks the language and translates |
+| `speech.js` | says the colors aloud |
 | `languages/` | texts in every language |
 | `gpu.js` | shaders |
 | `leds.js` | finds LEDs, follows them and notices blinking; contains the color limits |
