@@ -60,12 +60,15 @@
 <script type="module">
 import { constraintsFor, openCamera, recommendCamera } from './camera.js';
 import { createGpu } from './gpu.js';
+import { language, t, translate } from './i18n.js';
 import { createPoints, drawPoints } from './points.js';
 import { placeLabels } from './layout.js';
 import { HISTORY, createTracker, findLeds } from './leds.js';
 
 const canvas = document.querySelector('canvas'), video = document.querySelector('video'), message = document.querySelector('#message');
 const context = canvas.getContext('2d');
+document.documentElement.lang = language;
+translate(document.body);
 const settings = { charts: false, fps: false, stats: false, slider: true, tracking: true, points: false, ...JSON.parse(localStorage.getItem('led-detector:settings')) };
 const track = createTracker(), followPoints = createPoints();
 let shown = [];
@@ -116,7 +119,10 @@ async function showCameras() {
   if (!select || !navigator.mediaDevices) return;
   const cameras = (await navigator.mediaDevices.enumerateDevices()).filter(({ kind }) => kind === 'videoinput');
   const best = recommendCamera(cameras.map(({ label }) => label));
-  select.replaceChildren(...cameras.map(({ label, deviceId }, i) => new Option(`${label || `Camera ${i + 1}`}${i === best ? ' (recommended)' : ''}`, deviceId)));
+  select.replaceChildren(...cameras.map(({ label, deviceId }, i) => {
+    const camera = label || `${t('Camera')} ${i + 1}`;
+    return new Option(i === best ? t('{camera} (recommended)', { camera }) : camera, deviceId);
+  }));
   select.value = video.srcObject?.getVideoTracks()[0].getSettings().deviceId;
 }
 
@@ -126,10 +132,11 @@ function showCamera() {
   if (!list) return;
   const track = video.srcObject?.getVideoTracks()[0];
   const { width, height } = track?.getSettings() ?? {};
-  const lines = !video.videoWidth ? ['✗ No picture from the camera'] : [
-    `${Math.max(width, height) >= 1280 ? '✓ Good' : '✗ Low'} resolution: ${width} × ${height}`,
-    fps >= 25 ? `✓ Smooth picture: ${fps} fps` : `✗ Slow picture: ${fps} fps, more light may help`,
-    !brightness ? '✗ Brightness cannot be changed' : brightness.works === false ? '✗ Changing the brightness failed' : '✓ Brightness can be changed',
+  const size = `${width} × ${height}`;
+  const lines = !video.videoWidth ? [`✗ ${t('No picture from the camera')}`] : [
+    Math.max(width, height) >= 1280 ? `✓ ${t('Good resolution: {size}', { size })}` : `✗ ${t('Low resolution: {size}', { size })}`,
+    fps >= 25 ? `✓ ${t('Smooth picture: {fps} fps', { fps })}` : `✗ ${t('Slow picture: {fps} fps, more light may help', { fps })}`,
+    !brightness ? `✗ ${t('Brightness cannot be changed')}` : brightness.works === false ? `✗ ${t('Changing the brightness failed')}` : `✓ ${t('Brightness can be changed')}`,
   ];
   list.replaceChildren(...lines.map((line) => Object.assign(document.createElement('li'), { textContent: line })));
 }
@@ -149,13 +156,14 @@ async function checkVersion() {
 function showVersion() {
   const node = document.querySelector('[data-version]'), version = JSON.parse(localStorage.getItem('led-detector:version'));
   if (!node) return;
-  if (!version) return node.textContent = 'Version: local copy';
+  if (!version) return node.textContent = t('Version: local copy');
   const { commit, time } = version;
   const link = Object.assign(document.createElement('a'), {
     href: `https://github.com/Mtillmann/led-color-detector/commit/${commit}`, target: '_blank', rel: 'noopener', textContent: commit.slice(0, 7),
   });
-  const date = new Date(time).toLocaleString('en', { dateStyle: 'medium', timeStyle: 'short', hour12: false });
-  node.replaceChildren('Version ', link, `, on this device since ${date}`);
+  const date = new Date(time).toLocaleString(language, { dateStyle: 'medium', timeStyle: 'short', hour12: false });
+  const [before, after] = t('Version {commit}, on this device since {date}', { date }).split('{commit}');
+  node.replaceChildren(before, link, after);
 }
 
 let bubbleTimer;
@@ -201,6 +209,7 @@ document.addEventListener('input', ({ target }) => {
 // The content of the dialog is loaded by htmx
 const dialog = document.querySelector('#settings');
 dialog.addEventListener('htmx:afterSwap', () => {
+  translate(dialog);
   showVersion();
   showSettings();
   showCamera();
@@ -239,7 +248,7 @@ setInterval(() => {
       [chart(past.fps, 30), `${fps} fps`],
       [chart(past.cpu, 10), `CPU ${now.cpu.toFixed(1)} ms (${Math.round(stats.cpu / 10)}%)`],
       [chart(past.gpu, 33), `GPU ${now.gpu.toFixed(1)} ms`],
-      [chart(past.skipped, 5), `skipped ${now.skipped}`],
+      [chart(past.skipped, 5), t('skipped {count}', { count: now.skipped })],
       ['', `${video.videoWidth} × ${video.videoHeight}`],
     ].map(([line, text]) => `<span>${line}</span><span>${text}</span>`).join('');
   } else counter.textContent = `${fps} fps`;
@@ -309,19 +318,20 @@ function drawLabels(leds, now, width, height, points) {
     leds = leds.filter((led) => led.samples.at(-1).on);
     for (const led of leds) led.label = led.name;
   }
+  for (const led of leds) led.text = t(led.label);
   for (const led of leds) {
-    led.textWidth = context.measureText(led.label).width;
+    led.textWidth = context.measureText(led.text).width;
     led.chartWidth = led.blinking && settings.charts ? chart : 0;
   }
   for (const led of placeLabels(leds, area, size)) {
     if (led.hidden) continue;
-    const { label, samples, chartWidth, textWidth, left, top, chartLeft } = led, w = led.width, boxHeight = led.height;
+    const { text, samples, chartWidth, textWidth, left, top, chartLeft } = led, w = led.width, boxHeight = led.height;
     const textLeft = left + size * 0.3 + (chartLeft ? chart + size * 0.5 : 0);
     drawArrow(led.arrow, size);
     context.fillStyle = '#000';
     context.fillRect(left, top, w, boxHeight);
     context.fillStyle = '#fff';
-    context.fillText(label, textLeft, top + size * 0.75);
+    context.fillText(text, textLeft, top + size * 0.75);
     if (!chartWidth) continue;
     // On is up, off is down; the newest is next to the text and moves away from it
     context.strokeStyle = '#fff';
@@ -368,7 +378,7 @@ async function start() {
     message.hidden = true;
   } catch (error) {
     if (current !== starts || error.name === 'AbortError') return; // another camera was chosen in the meantime
-    message.textContent = `Does not work: ${error.message}`;
+    message.textContent = t('Does not work: {reason}', { reason: t(error.message) });
     message.hidden = false;
   }
   showSettings();

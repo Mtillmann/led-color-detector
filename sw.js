@@ -2,7 +2,7 @@
 // Online the files always come from the server, so there is no version to update here.
 const CACHE = 'led-detector';
 const FILES = [
-  './', 'camera.js', 'gpu.js', 'layout.js', 'leds.js', 'motion.js', 'points.js', 'partials/settings.html', 'version.txt',
+  './', 'camera.js', 'gpu.js', 'i18n.js', 'layout.js', 'leds.js', 'motion.js', 'points.js', 'partials/settings.html', 'version.txt',
   'vendor/basecoat/basecoat.min.css', 'vendor/htmx/htmx.min.js',
   'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png',
 ];
