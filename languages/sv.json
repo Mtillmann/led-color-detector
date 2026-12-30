@@ -45,5 +45,7 @@
   "Reaction": "Reaktion",
   "Fast": "Snabb",
   "Normal": "Normal",
-  "Calm": "Lugn"
+  "Calm": "Lugn",
+  "Speech": "Tal",
+  "Display": "Visning"
 }

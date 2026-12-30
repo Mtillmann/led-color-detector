@@ -45,5 +45,7 @@
   "Reaction": "반응",
   "Fast": "빠르게",
   "Normal": "보통",
-  "Calm": "차분하게"
+  "Calm": "차분하게",
+  "Speech": "음성",
+  "Display": "표시"
 }

@@ -45,5 +45,7 @@
   "Reaction": "Reaktion",
   "Fast": "Schnell",
   "Normal": "Normal",
-  "Calm": "Ruhig"
+  "Calm": "Ruhig",
+  "Speech": "Sprachausgabe",
+  "Display": "Anzeige"
 }

@@ -45,5 +45,7 @@
   "Reaction": "Reagointi",
   "Fast": "Nopea",
   "Normal": "Normaali",
-  "Calm": "Rauhallinen"
+  "Calm": "Rauhallinen",
+  "Speech": "Puhe",
+  "Display": "Näyttö"
 }

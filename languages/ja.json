@@ -45,5 +45,7 @@
   "Reaction": "反応",
   "Fast": "速い",
   "Normal": "普通",
-  "Calm": "ゆっくり"
+  "Calm": "ゆっくり",
+  "Speech": "音声",
+  "Display": "表示"
 }

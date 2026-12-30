@@ -45,5 +45,7 @@
   "Reaction": "Tepki",
   "Fast": "Hızlı",
   "Normal": "Normal",
-  "Calm": "Sakin"
+  "Calm": "Sakin",
+  "Speech": "Konuşma",
+  "Display": "Görünüm"
 }

@@ -45,5 +45,7 @@
   "Reaction": "Reaksjon",
   "Fast": "Rask",
   "Normal": "Normal",
-  "Calm": "Rolig"
+  "Calm": "Rolig",
+  "Speech": "Tale",
+  "Display": "Visning"
 }

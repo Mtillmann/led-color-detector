@@ -45,5 +45,7 @@
   "Reaction": "Réaction",
   "Fast": "Rapide",
   "Normal": "Normale",
-  "Calm": "Calme"
+  "Calm": "Calme",
+  "Speech": "Synthèse vocale",
+  "Display": "Affichage"
 }

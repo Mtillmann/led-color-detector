@@ -7,44 +7,49 @@
     <button type="button" role="tab" id="tab-info" aria-controls="panel-info" aria-selected="false" tabindex="-1">Info</button>
   </div>
   <div role="tabpanel" id="panel-general" aria-labelledby="tab-general">
-    <label class="label" data-needs="speech"><input type="checkbox" class="input" data-setting="speech"> Say the colors aloud</label>
-    <label class="label">Reaction
-      <select class="select" data-reaction>
-        <option value="fast">Fast</option>
-        <option value="normal">Normal</option>
-        <option value="calm">Calm</option>
-      </select>
-    </label>
-    <p data-speech-error hidden>This browser cannot speak</p>
-    <label class="label"><input type="checkbox" class="input" data-setting="charts"> Show charts for blinking LEDs</label>
+    <section data-needs="speech">
+      <h3>Speech</h3>
+      <label class="label"><input type="checkbox" class="input" data-setting="speech"> Say the colors aloud</label>
+      <label class="label">Reaction
+        <select class="select" data-reaction>
+          <option value="fast">Fast</option>
+          <option value="normal">Normal</option>
+          <option value="calm">Calm</option>
+        </select>
+      </label>
+      <p data-speech-error hidden>This browser cannot speak</p>
+    </section>
     <section>
-      <h3>Language</h3>
-      <select class="select" data-language aria-label="Language">
-        <option value="">Automatic</option>
-        <option value="en" lang="en">English</option>
-        <option value="de" lang="de">Deutsch</option>
-        <option value="fr" lang="fr">Français</option>
-        <option value="es" lang="es">Español</option>
-        <option value="it" lang="it">Italiano</option>
-        <option value="pt" lang="pt">Português</option>
-        <option value="nl" lang="nl">Nederlands</option>
-        <option value="pl" lang="pl">Polski</option>
-        <option value="sv" lang="sv">Svenska</option>
-        <option value="da" lang="da">Dansk</option>
-        <option value="no" lang="no">Norsk</option>
-        <option value="fi" lang="fi">Suomi</option>
-        <option value="tr" lang="tr">Türkçe</option>
-        <option value="ru" lang="ru">Русский</option>
-        <option value="uk" lang="uk">Українська</option>
-        <option value="cs" lang="cs">Čeština</option>
-        <option value="ar" lang="ar">العربية</option>
-        <option value="hi" lang="hi">हिन्दी</option>
-        <option value="id" lang="id">Bahasa Indonesia</option>
-        <option value="vi" lang="vi">Tiếng Việt</option>
-        <option value="zh" lang="zh">中文</option>
-        <option value="ja" lang="ja">日本語</option>
-        <option value="ko" lang="ko">한국어</option>
-      </select>
+      <h3>Display</h3>
+      <label class="label"><input type="checkbox" class="input" data-setting="charts"> Show charts for blinking LEDs</label>
+      <label class="label">Language
+        <select class="select" data-language>
+          <option value="">Automatic</option>
+          <option value="en" lang="en">English</option>
+          <option value="de" lang="de">Deutsch</option>
+          <option value="fr" lang="fr">Français</option>
+          <option value="es" lang="es">Español</option>
+          <option value="it" lang="it">Italiano</option>
+          <option value="pt" lang="pt">Português</option>
+          <option value="nl" lang="nl">Nederlands</option>
+          <option value="pl" lang="pl">Polski</option>
+          <option value="sv" lang="sv">Svenska</option>
+          <option value="da" lang="da">Dansk</option>
+          <option value="no" lang="no">Norsk</option>
+          <option value="fi" lang="fi">Suomi</option>
+          <option value="tr" lang="tr">Türkçe</option>
+          <option value="ru" lang="ru">Русский</option>
+          <option value="uk" lang="uk">Українська</option>
+          <option value="cs" lang="cs">Čeština</option>
+          <option value="ar" lang="ar">العربية</option>
+          <option value="hi" lang="hi">हिन्दी</option>
+          <option value="id" lang="id">Bahasa Indonesia</option>
+          <option value="vi" lang="vi">Tiếng Việt</option>
+          <option value="zh" lang="zh">中文</option>
+          <option value="ja" lang="ja">日本語</option>
+          <option value="ko" lang="ko">한국어</option>
+        </select>
+      </label>
     </section>
   </div>
   <div role="tabpanel" id="panel-camera" aria-labelledby="tab-camera" hidden>
