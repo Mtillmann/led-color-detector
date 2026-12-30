@@ -64,5 +64,6 @@
   "Top": "Ylhäällä",
   "Double-tap to remove the frame": "Poista kehys kaksoisnapauttamalla",
   "New version available, tap to update": "Uusi versio saatavilla, päivitä napauttamalla",
-  "Remove the frame": "Poista kehys"
+  "Remove the frame": "Poista kehys",
+  "Install as an app: works offline, no account, no app store": "Asenna sovelluksena: toimii offline-tilassa, ilman tiliä, ilman sovelluskauppaa"
 }

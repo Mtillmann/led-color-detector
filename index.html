@@ -302,14 +302,36 @@ addEventListener('appinstalled', () => {
   installed = true;
   showInstall();
 });
-dialog.addEventListener('click', async ({ target }) => {
-  if (!target.matches('[data-install]')) return;
+async function install() {
   const prompt = installPrompt;
   installPrompt = null; // can only be used once
   await prompt.prompt();
   await prompt.userChoice;
   showInstall();
+}
+dialog.addEventListener('click', ({ target }) => {
+  if (target.matches('[data-install]')) install();
 });
+
+/** Mentions once, at the third use, that the app can be installed. */
+function countUse() {
+  const key = 'led-detector:uses', uses = Number(localStorage.getItem(key)) + 1;
+  if (installed || uses > 3 || sessionStorage.getItem(key)) return;
+  sessionStorage.setItem(key, 'counted'); // reloading is not another use
+  localStorage.setItem(key, uses);
+  if (uses < 3) return;
+  setTimeout(() => showToast('install', t('Install as an app: works offline, no account, no app store'), {
+    ms: 20000,
+    onTap() {
+      hideToast('install');
+      if (installPrompt) return install();
+      // Not every browser can ask, so show how it works there
+      dialog.addEventListener('htmx:afterSwap', () => showTab(document.querySelector('#tab-app')), { once: true });
+      document.querySelector('#settings-button').click();
+    },
+  }), 5000);
+}
+countUse();
 
 function showTab(tab) {
   for (const other of dialog.querySelectorAll('[role=tab]')) {
