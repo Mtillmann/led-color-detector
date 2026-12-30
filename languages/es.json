@@ -41,5 +41,9 @@
   "Say the colors aloud": "Decir los colores en voz alta",
   "Tap the screen to turn on the sound": "Toca la pantalla para activar el sonido",
   "This browser cannot speak": "Este navegador no puede hablar",
-  "Mute": "Silenciar"
+  "Mute": "Silenciar",
+  "Reaction": "Reacción",
+  "Fast": "Rápida",
+  "Normal": "Normal",
+  "Calm": "Tranquila"
 }

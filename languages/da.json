@@ -41,5 +41,9 @@
   "Say the colors aloud": "Læs farverne højt",
   "Tap the screen to turn on the sound": "Tryk på skærmen for at slå lyden til",
   "This browser cannot speak": "Denne browser kan ikke tale",
-  "Mute": "Slå lyden fra"
+  "Mute": "Slå lyden fra",
+  "Reaction": "Reaktion",
+  "Fast": "Hurtig",
+  "Normal": "Normal",
+  "Calm": "Rolig"
 }

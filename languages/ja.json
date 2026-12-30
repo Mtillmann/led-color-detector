@@ -41,5 +41,9 @@
   "Say the colors aloud": "色を読み上げる",
   "Tap the screen to turn on the sound": "画面をタップすると音声が有効になります",
   "This browser cannot speak": "このブラウザは読み上げに対応していません",
-  "Mute": "ミュート"
+  "Mute": "ミュート",
+  "Reaction": "反応",
+  "Fast": "速い",
+  "Normal": "普通",
+  "Calm": "ゆっくり"
 }

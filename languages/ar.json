@@ -41,5 +41,9 @@
   "Say the colors aloud": "نطق الألوان بصوت عالٍ",
   "Tap the screen to turn on the sound": "المس الشاشة لتشغيل الصوت",
   "This browser cannot speak": "هذا المتصفح لا يستطيع التحدث",
-  "Mute": "كتم الصوت"
+  "Mute": "كتم الصوت",
+  "Reaction": "الاستجابة",
+  "Fast": "سريعة",
+  "Normal": "عادية",
+  "Calm": "هادئة"
 }

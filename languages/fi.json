@@ -41,5 +41,9 @@
   "Say the colors aloud": "Sano värit ääneen",
   "Tap the screen to turn on the sound": "Ota ääni käyttöön napauttamalla näyttöä",
   "This browser cannot speak": "Tämä selain ei osaa puhua",
-  "Mute": "Mykistä"
+  "Mute": "Mykistä",
+  "Reaction": "Reagointi",
+  "Fast": "Nopea",
+  "Normal": "Normaali",
+  "Calm": "Rauhallinen"
 }

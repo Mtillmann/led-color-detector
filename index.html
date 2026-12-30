@@ -80,8 +80,8 @@ const canvas = document.querySelector('canvas'), video = document.querySelector(
 const context = canvas.getContext('2d');
 document.documentElement.lang = language;
 translate(document.body);
-const settings = { charts: false, fps: false, stats: false, slider: true, tracking: true, points: false, speech: false, ...JSON.parse(localStorage.getItem('led-detector:settings')) };
-const track = createTracker(), followPoints = createPoints(), announce = createAnnouncer((words) => speak(words, showSpeechError));
+const settings = { charts: false, fps: false, stats: false, slider: true, tracking: true, points: false, speech: false, reaction: 'normal', ...JSON.parse(localStorage.getItem('led-detector:settings')) };
+const track = createTracker(), followPoints = createPoints(), announce = createAnnouncer((words, isCurrent) => speak(words, showSpeechError, isCurrent));
 let shown = [];
 let mirrored = false, analyze;
 
@@ -205,6 +205,10 @@ function showSettings() {
   document.querySelector('#fps').hidden = !settings.fps && !settings.stats;
   document.querySelector('#brightness').hidden = !brightness || !settings.slider;
   for (const input of document.querySelectorAll('[data-setting]')) input.checked = settings[input.dataset.setting];
+  for (const select of document.querySelectorAll('[data-reaction]')) {
+    select.value = settings.reaction;
+    select.closest('label').hidden = !settings.speech || !canSpeak;
+  }
   for (const select of document.querySelectorAll('[data-language]')) select.value = settings.language ?? '';
   // Without charts there is nothing to remember about LEDs that are off
   for (const input of document.querySelectorAll('[data-setting=tracking]')) input.disabled = !settings.charts;
@@ -224,6 +228,9 @@ document.addEventListener('input', ({ target }) => {
       if (target.checked) speak(['Say the colors aloud'], showSpeechError); // so that one hears whether it works
       keepAwake();
     }
+  } else if ('reaction' in target.dataset) {
+    settings.reaction = target.value;
+    localStorage.setItem('led-detector:settings', JSON.stringify(settings));
   } else if ('language' in target.dataset) {
     settings.language = target.value;
     localStorage.setItem('led-detector:settings', JSON.stringify(settings));
@@ -359,7 +366,7 @@ function drawLabels(leds, now, width, height, points) {
   const cutX = (width - canvas.clientWidth / zoom) / 2, cutY = (height - canvas.clientHeight / zoom) / 2;
   const area = { left: cutX, top: cutY, right: width - cutX, bottom: height - cutY };
   leds = leds.filter(({ x, y }) => x >= area.left && x <= area.right && y >= area.top && y <= area.bottom);
-  if (settings.speech && !muted && soundAllowed()) announce(leds, now);
+  if (settings.speech && !muted && soundAllowed()) announce(leds, now, settings.reaction);
   area.bottom -= document.querySelector('#bar').offsetHeight / zoom;
   const size = 22 * Math.max(1, 1 / zoom); // readable on small screens, too
   context.font = `bold ${size}px system-ui, sans-serif`;

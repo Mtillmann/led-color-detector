@@ -69,6 +69,7 @@ It then has its own icon, opens without the browser's address bar, and works wit
 | Setting | Default | |
 |---|---|---|
 | Say the colors aloud | off | says "Green" when a light goes on and "Green, Green, Green" when it starts to blink, e.g. to hear whether pairing worked; keeps the screen on |
+| Reaction | normal | how long to wait before saying something: fast, normal or calm |
 | Show charts for blinking LEDs | off | without charts, labels come and go immediately with the light |
 | Track the surroundings | on | finds blinking LEDs again after the camera moved; only works with charts |
 | Show the tracking in the picture | off | |

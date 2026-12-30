@@ -41,5 +41,9 @@
   "Say the colors aloud": "朗读颜色",
   "Tap the screen to turn on the sound": "点按屏幕以开启声音",
   "This browser cannot speak": "此浏览器不支持语音朗读",
-  "Mute": "静音"
+  "Mute": "静音",
+  "Reaction": "反应",
+  "Fast": "快速",
+  "Normal": "正常",
+  "Calm": "平缓"
 }
