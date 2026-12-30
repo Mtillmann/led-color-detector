@@ -48,9 +48,8 @@
   "Speech": "音声",
   "Display": "表示",
   "App": "アプリ",
-  "Install app": "アプリをインストール",
   "To install, tap “Share” and then “Add to Home Screen”": "インストールするには「共有」、次に「ホーム画面に追加」をタップします",
   "To install, choose “Install app” or “Add to Home screen” in the browser menu": "インストールするには、ブラウザのメニューで「アプリをインストール」または「ホーム画面に追加」を選びます",
-  "Works offline, too": "オフラインでも使えます",
-  "Installed, works offline, too": "インストール済み、オフラインでも使えます"
+  "Installed, works offline, too": "インストール済み、オフラインでも使えます",
+  "Install for offline use": "オフライン用にインストール"
 }

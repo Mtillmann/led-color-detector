@@ -48,9 +48,8 @@
   "Speech": "Suara",
   "Display": "Tampilan",
   "App": "App",
-  "Install app": "Instal aplikasi",
   "To install, tap “Share” and then “Add to Home Screen”": "Untuk menginstal, ketuk “Bagikan” lalu “Tambah ke Layar Utama”",
   "To install, choose “Install app” or “Add to Home screen” in the browser menu": "Untuk menginstal, pilih “Instal aplikasi” atau “Tambahkan ke layar utama” di menu browser",
-  "Works offline, too": "Juga berfungsi offline",
-  "Installed, works offline, too": "Terinstal, juga berfungsi offline"
+  "Installed, works offline, too": "Terinstal, juga berfungsi offline",
+  "Install for offline use": "Instal untuk penggunaan offline"
 }

@@ -48,9 +48,8 @@
   "Speech": "Voz",
   "Display": "Tela",
   "App": "App",
-  "Install app": "Instalar app",
   "To install, tap “Share” and then “Add to Home Screen”": "Para instalar, toque em “Compartilhar” e depois em “Adicionar à Tela de Início”",
   "To install, choose “Install app” or “Add to Home screen” in the browser menu": "Para instalar, escolha “Instalar app” ou “Adicionar à tela inicial” no menu do navegador",
-  "Works offline, too": "Também funciona offline",
-  "Installed, works offline, too": "Instalado, também funciona offline"
+  "Installed, works offline, too": "Instalado, também funciona offline",
+  "Install for offline use": "Instalar para usar offline"
 }

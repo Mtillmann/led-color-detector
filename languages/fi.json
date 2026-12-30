@@ -48,9 +48,8 @@
   "Speech": "Puhe",
   "Display": "Näyttö",
   "App": "Appi",
-  "Install app": "Asenna sovellus",
   "To install, tap “Share” and then “Add to Home Screen”": "Asenna napauttamalla ”Jaa” ja sitten ”Lisää Koti-valikkoon”",
   "To install, choose “Install app” or “Add to Home screen” in the browser menu": "Asenna valitsemalla selaimen valikosta ”Asenna sovellus” tai ”Lisää aloitusnäytölle”",
-  "Works offline, too": "Toimii myös offline-tilassa",
-  "Installed, works offline, too": "Asennettu, toimii myös offline-tilassa"
+  "Installed, works offline, too": "Asennettu, toimii myös offline-tilassa",
+  "Install for offline use": "Asenna offline-käyttöön"
 }

@@ -48,9 +48,8 @@
   "Speech": "Tale",
   "Display": "Visning",
   "App": "App",
-  "Install app": "Installer app",
   "To install, tap “Share” and then “Add to Home Screen”": "Installer ved at trykke på »Del« og derefter »Føj til hjemmeskærm«",
   "To install, choose “Install app” or “Add to Home screen” in the browser menu": "Installer ved at vælge »Installer app« eller »Føj til startskærm« i browserens menu",
-  "Works offline, too": "Virker også offline",
-  "Installed, works offline, too": "Installeret, virker også offline"
+  "Installed, works offline, too": "Installeret, virker også offline",
+  "Install for offline use": "Installer til offlinebrug"
 }

@@ -48,9 +48,8 @@
   "Speech": "Tal",
   "Display": "Visning",
   "App": "App",
-  "Install app": "Installera appen",
   "To install, tap “Share” and then “Add to Home Screen”": "Installera genom att trycka på ”Dela” och sedan ”Lägg till på hemskärmen”",
   "To install, choose “Install app” or “Add to Home screen” in the browser menu": "Installera genom att välja ”Installera app” eller ”Lägg till på startskärmen” i webbläsarens meny",
-  "Works offline, too": "Fungerar även offline",
-  "Installed, works offline, too": "Installerad, fungerar även offline"
+  "Installed, works offline, too": "Installerad, fungerar även offline",
+  "Install for offline use": "Installera för offlinebruk"
 }
