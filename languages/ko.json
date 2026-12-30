@@ -37,14 +37,12 @@
   "Source code on GitHub": "GitHub의 소스 코드",
   "Version: local copy": "버전: 로컬 사본",
   "Version {commit}, on this device since {date}": "버전 {commit}, 이 기기에서 {date}부터",
-  "Say the colors aloud": "색상을 소리 내어 말하기",
   "This browser cannot speak": "이 브라우저는 음성 출력을 지원하지 않습니다",
   "Mute": "음소거",
   "Reaction": "반응",
   "Fast": "빠르게",
   "Normal": "보통",
   "Calm": "차분하게",
-  "Speech": "음성",
   "Display": "표시",
   "App": "앱",
   "To install, tap “Share” and then “Add to Home Screen”": "설치하려면 ‘공유’를 탭한 다음 ‘홈 화면에 추가’를 탭하세요",
@@ -65,5 +63,11 @@
   "Double-tap to remove the frame": "두 번 탭하면 프레임이 제거됩니다",
   "New version available, tap to update": "새 버전이 있습니다. 탭하여 업데이트하세요",
   "Remove the frame": "프레임 제거",
-  "Install as an app: works offline, no account, no app store": "앱으로 설치: 오프라인에서 작동하며 계정도 앱 스토어도 필요 없습니다"
+  "Install as an app: works offline, no account, no app store": "앱으로 설치: 오프라인에서 작동하며 계정도 앱 스토어도 필요 없습니다",
+  "Sound": "소리",
+  "Make colors audible": "색상을 소리로 알림",
+  "Output": "종류",
+  "Voice": "음성",
+  "Tones": "단음",
+  "Melodies": "멜로디"
 }

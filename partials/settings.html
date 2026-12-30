@@ -7,9 +7,16 @@
     <button type="button" role="tab" id="tab-app" aria-controls="panel-app" aria-selected="false" tabindex="-1">App</button>
   </div>
   <div role="tabpanel" id="panel-general" aria-labelledby="tab-general">
-    <fieldset data-needs="speech">
-      <legend>Speech</legend>
-      <label class="label"><input type="checkbox" class="input" data-setting="speech"> Say the colors aloud</label>
+    <fieldset>
+      <legend>Sound</legend>
+      <label class="label"><input type="checkbox" class="input" data-setting="speech"> Make colors audible</label>
+      <label class="label">Output
+        <select class="select" data-output>
+          <option value="speech">Voice</option>
+          <option value="tones">Tones</option>
+          <option value="melodies">Melodies</option>
+        </select>
+      </label>
       <label class="label">Reaction
         <select class="select" data-reaction>
           <option value="fast">Fast</option>

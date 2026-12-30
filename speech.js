@@ -10,9 +10,9 @@ const MISSED = 400; // ms after which a light that is not seen anymore is gone
 const GONE = 1500; // ms a light has to be off until it is announced again
 const REPEAT = 5000; // ms in which the same words are not said twice
 
-/** 'steady', 'blinking' or null if it is not clear yet. samples: [{ time, on }] from the tracker */
-function phase({ samples, blinking }, now, steady) {
-  const runs = []; // [start, end] of the times it was on
+/** [start, end] of the times a light was on. samples: [{ time, on }] from the tracker */
+export function timesOn(samples) {
+  const runs = [];
   for (const { time, on } of samples) {
     if (!on) continue;
     const last = runs.at(-1);
@@ -20,6 +20,12 @@ function phase({ samples, blinking }, now, steady) {
     if (last && samples.filter((sample) => !sample.on && sample.time > last[1] && sample.time < time).length < 2) last[1] = time;
     else runs.push([time, time]);
   }
+  return runs;
+}
+
+/** 'steady', 'blinking' or null if it is not clear yet. */
+function phase({ samples, blinking }, now, steady) {
+  const runs = timesOn(samples);
   if (!runs.length) return null;
   const [start, end] = runs.at(-1), length = end - start;
   const usual = Math.max(0, ...runs.slice(0, -1).map(([from, to]) => to - from));
@@ -86,7 +92,7 @@ function dropOutdated() {
 
 export function stopSpeaking() {
   queue = [];
-  speechSynthesis.cancel();
+  if (canSpeak) speechSynthesis.cancel();
 }
 
 function next() {

@@ -37,14 +37,12 @@
   "Source code on GitHub": "الشفرة المصدرية على GitHub",
   "Version: local copy": "الإصدار: نسخة محلية",
   "Version {commit}, on this device since {date}": "الإصدار {commit}، على هذا الجهاز منذ {date}",
-  "Say the colors aloud": "نطق الألوان بصوت عالٍ",
   "This browser cannot speak": "هذا المتصفح لا يستطيع التحدث",
   "Mute": "كتم الصوت",
   "Reaction": "الاستجابة",
   "Fast": "سريعة",
   "Normal": "عادية",
   "Calm": "هادئة",
-  "Speech": "النطق",
   "Display": "العرض",
   "App": "التطبيق",
   "To install, tap “Share” and then “Add to Home Screen”": "للتثبيت، المس «مشاركة» ثم «إضافة إلى الشاشة الرئيسية»",
@@ -65,5 +63,11 @@
   "Double-tap to remove the frame": "انقر مرتين لإزالة الإطار",
   "New version available, tap to update": "يتوفر إصدار جديد، المس للتحديث",
   "Remove the frame": "إزالة الإطار",
-  "Install as an app: works offline, no account, no app store": "التثبيت كتطبيق: يعمل دون اتصال، بلا حساب، بلا متجر تطبيقات"
+  "Install as an app: works offline, no account, no app store": "التثبيت كتطبيق: يعمل دون اتصال، بلا حساب، بلا متجر تطبيقات",
+  "Sound": "الصوت",
+  "Make colors audible": "إعلان الألوان بالصوت",
+  "Output": "النوع",
+  "Voice": "صوت بشري",
+  "Tones": "نغمات",
+  "Melodies": "ألحان"
 }

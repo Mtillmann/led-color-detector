@@ -37,14 +37,12 @@
   "Source code on GitHub": "GitHub のソースコード",
   "Version: local copy": "バージョン: ローカルコピー",
   "Version {commit}, on this device since {date}": "バージョン {commit}、この端末では {date} から",
-  "Say the colors aloud": "色を読み上げる",
   "This browser cannot speak": "このブラウザは読み上げに対応していません",
   "Mute": "ミュート",
   "Reaction": "反応",
   "Fast": "速い",
   "Normal": "普通",
   "Calm": "ゆっくり",
-  "Speech": "音声",
   "Display": "表示",
   "App": "アプリ",
   "To install, tap “Share” and then “Add to Home Screen”": "インストールするには「共有」、次に「ホーム画面に追加」をタップします",
@@ -65,5 +63,11 @@
   "Double-tap to remove the frame": "ダブルタップで枠を削除",
   "New version available, tap to update": "新しいバージョンがあります。タップして更新",
   "Remove the frame": "枠を削除",
-  "Install as an app: works offline, no account, no app store": "アプリとしてインストール：オフラインで使え、アカウントもアプリストアも不要"
+  "Install as an app: works offline, no account, no app store": "アプリとしてインストール：オフラインで使え、アカウントもアプリストアも不要",
+  "Sound": "音",
+  "Make colors audible": "色を音で知らせる",
+  "Output": "種類",
+  "Voice": "音声",
+  "Tones": "単音",
+  "Melodies": "メロディー"
 }

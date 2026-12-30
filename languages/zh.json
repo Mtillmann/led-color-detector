@@ -37,14 +37,12 @@
   "Source code on GitHub": "GitHub 上的源代码",
   "Version: local copy": "版本：本地副本",
   "Version {commit}, on this device since {date}": "版本 {commit}，自 {date} 起在此设备上",
-  "Say the colors aloud": "朗读颜色",
   "This browser cannot speak": "此浏览器不支持语音朗读",
   "Mute": "静音",
   "Reaction": "反应",
   "Fast": "快速",
   "Normal": "正常",
   "Calm": "平缓",
-  "Speech": "语音",
   "Display": "显示",
   "App": "应用",
   "To install, tap “Share” and then “Add to Home Screen”": "如需安装，请点按“共享”，然后点按“添加到主屏幕”",
@@ -65,5 +63,11 @@
   "Double-tap to remove the frame": "双击可移除框",
   "New version available, tap to update": "有新版本，点按即可更新",
   "Remove the frame": "移除框",
-  "Install as an app: works offline, no account, no app store": "安装为应用：可离线使用，无需账号，无需应用商店"
+  "Install as an app: works offline, no account, no app store": "安装为应用：可离线使用，无需账号，无需应用商店",
+  "Sound": "声音",
+  "Make colors audible": "用声音提示颜色",
+  "Output": "类型",
+  "Voice": "语音",
+  "Tones": "音调",
+  "Melodies": "旋律"
 }

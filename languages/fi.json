@@ -37,14 +37,12 @@
   "Source code on GitHub": "Lähdekoodi GitHubissa",
   "Version: local copy": "Versio: paikallinen kopio",
   "Version {commit}, on this device since {date}": "Versio {commit}, tällä laitteella {date} alkaen",
-  "Say the colors aloud": "Sano värit ääneen",
   "This browser cannot speak": "Tämä selain ei osaa puhua",
   "Mute": "Mykistä",
   "Reaction": "Reagointi",
   "Fast": "Nopea",
   "Normal": "Normaali",
   "Calm": "Rauhallinen",
-  "Speech": "Puhe",
   "Display": "Näyttö",
   "App": "Appi",
   "To install, tap “Share” and then “Add to Home Screen”": "Asenna napauttamalla ”Jaa” ja sitten ”Lisää Koti-valikkoon”",
@@ -65,5 +63,11 @@
   "Double-tap to remove the frame": "Poista kehys kaksoisnapauttamalla",
   "New version available, tap to update": "Uusi versio saatavilla, päivitä napauttamalla",
   "Remove the frame": "Poista kehys",
-  "Install as an app: works offline, no account, no app store": "Asenna sovelluksena: toimii offline-tilassa, ilman tiliä, ilman sovelluskauppaa"
+  "Install as an app: works offline, no account, no app store": "Asenna sovelluksena: toimii offline-tilassa, ilman tiliä, ilman sovelluskauppaa",
+  "Sound": "Ääni",
+  "Make colors audible": "Ilmaise värit äänellä",
+  "Output": "Tyyppi",
+  "Voice": "Puhe",
+  "Tones": "Äänimerkit",
+  "Melodies": "Melodiat"
 }

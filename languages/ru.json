@@ -37,14 +37,12 @@
   "Source code on GitHub": "Исходный код на GitHub",
   "Version: local copy": "Версия: локальная копия",
   "Version {commit}, on this device since {date}": "Версия {commit}, на этом устройстве с {date}",
-  "Say the colors aloud": "Произносить цвета вслух",
   "This browser cannot speak": "Этот браузер не умеет говорить",
   "Mute": "Выключить звук",
   "Reaction": "Реакция",
   "Fast": "Быстрая",
   "Normal": "Обычная",
   "Calm": "Спокойная",
-  "Speech": "Речь",
   "Display": "Экран",
   "App": "App",
   "To install, tap “Share” and then “Add to Home Screen”": "Чтобы установить, нажмите «Поделиться», затем «На экран „Домой“»",
@@ -65,5 +63,11 @@
   "Double-tap to remove the frame": "Коснитесь дважды, чтобы убрать рамку",
   "New version available, tap to update": "Доступна новая версия, коснитесь, чтобы обновить",
   "Remove the frame": "Убрать рамку",
-  "Install as an app: works offline, no account, no app store": "Установить как приложение: работает офлайн, без аккаунта, без магазина приложений"
+  "Install as an app: works offline, no account, no app store": "Установить как приложение: работает офлайн, без аккаунта, без магазина приложений",
+  "Sound": "Звук",
+  "Make colors audible": "Озвучивать цвета",
+  "Output": "Вид",
+  "Voice": "Голос",
+  "Tones": "Тоны",
+  "Melodies": "Мелодии"
 }

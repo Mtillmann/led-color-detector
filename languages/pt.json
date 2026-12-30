@@ -37,14 +37,12 @@
   "Source code on GitHub": "Código-fonte no GitHub",
   "Version: local copy": "Versão: cópia local",
   "Version {commit}, on this device since {date}": "Versão {commit}, neste dispositivo desde {date}",
-  "Say the colors aloud": "Dizer as cores em voz alta",
   "This browser cannot speak": "Este navegador não consegue falar",
   "Mute": "Silenciar",
   "Reaction": "Reação",
   "Fast": "Rápida",
   "Normal": "Normal",
   "Calm": "Calma",
-  "Speech": "Voz",
   "Display": "Tela",
   "App": "App",
   "To install, tap “Share” and then “Add to Home Screen”": "Para instalar, toque em “Compartilhar” e depois em “Adicionar à Tela de Início”",
@@ -65,5 +63,11 @@
   "Double-tap to remove the frame": "Toque duas vezes para remover a moldura",
   "New version available, tap to update": "Nova versão disponível, toque para atualizar",
   "Remove the frame": "Remover a moldura",
-  "Install as an app: works offline, no account, no app store": "Instalar como app: funciona offline, sem conta, sem loja de apps"
+  "Install as an app: works offline, no account, no app store": "Instalar como app: funciona offline, sem conta, sem loja de apps",
+  "Sound": "Som",
+  "Make colors audible": "Tornar as cores audíveis",
+  "Output": "Saída",
+  "Voice": "Voz",
+  "Tones": "Tons",
+  "Melodies": "Melodias"
 }

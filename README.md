@@ -68,8 +68,9 @@ It then has its own icon, opens without the browser's address bar, and works wit
 
 | Setting | Default | |
 |---|---|---|
-| Say the colors aloud | off | says "Green" when a light goes on and "Green, Green, Green" when it starts to blink, e.g. to hear whether pairing worked; keeps the screen on |
-| Reaction | normal | how long to wait before saying something: fast, normal or calm |
+| Make colors audible | off | plays a sound or says "Green" when a light goes on and "Green, Green, Green" when it starts to blink, e.g. to hear whether pairing worked; keeps the screen on |
+| Output | voice | voice, tones or melodies; each color has its own sound, which plays every time the light goes on |
+| Reaction | normal | how long to wait before something is heard: fast, normal or calm |
 | Drag a frame to only watch that area | on | drag over the picture; lights outside the frame are ignored, the X or a double tap removes it |
 | Show charts for blinking LEDs | off | without charts, labels come and go immediately with the light |
 | Track the surroundings | on | finds blinking LEDs again after the camera moved; only works with charts |
@@ -106,6 +107,7 @@ A second shader compares the edges of two pictures to measure how far the camera
 | `i18n.js` | picks the language and translates |
 | `frame.js` | frame that limits the detection |
 | `toast.js` | small notices |
+| `sounds.js` | plays a sound for each color |
 | `speech.js` | says the colors aloud |
 | `languages/` | texts in every language |
 | `gpu.js` | shaders |

@@ -37,14 +37,12 @@
   "Source code on GitHub": "GitHub पर सोर्स कोड",
   "Version: local copy": "संस्करण: स्थानीय कॉपी",
   "Version {commit}, on this device since {date}": "संस्करण {commit}, इस डिवाइस पर {date} से",
-  "Say the colors aloud": "रंग बोलकर बताएँ",
   "This browser cannot speak": "यह ब्राउज़र बोल नहीं सकता",
   "Mute": "आवाज़ बंद करें",
   "Reaction": "प्रतिक्रिया",
   "Fast": "तेज़",
   "Normal": "सामान्य",
   "Calm": "धीमी",
-  "Speech": "आवाज़",
   "Display": "डिस्प्ले",
   "App": "ऐप",
   "To install, tap “Share” and then “Add to Home Screen”": "इंस्टॉल करने के लिए “शेयर करें” और फिर “होम स्क्रीन में जोड़ें” पर टैप करें",
@@ -65,5 +63,11 @@
   "Double-tap to remove the frame": "फ़्रेम हटाने के लिए दो बार टैप करें",
   "New version available, tap to update": "नया संस्करण उपलब्ध है, अपडेट करने के लिए टैप करें",
   "Remove the frame": "फ़्रेम हटाएँ",
-  "Install as an app: works offline, no account, no app store": "ऐप के रूप में इंस्टॉल करें: ऑफ़लाइन चलता है, न खाता चाहिए, न ऐप स्टोर"
+  "Install as an app: works offline, no account, no app store": "ऐप के रूप में इंस्टॉल करें: ऑफ़लाइन चलता है, न खाता चाहिए, न ऐप स्टोर",
+  "Sound": "ध्वनि",
+  "Make colors audible": "रंगों को ध्वनि से बताएँ",
+  "Output": "प्रकार",
+  "Voice": "आवाज़",
+  "Tones": "टोन",
+  "Melodies": "धुनें"
 }

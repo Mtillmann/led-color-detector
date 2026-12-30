@@ -37,14 +37,12 @@
   "Source code on GitHub": "Broncode op GitHub",
   "Version: local copy": "Versie: lokale kopie",
   "Version {commit}, on this device since {date}": "Versie {commit}, op dit apparaat sinds {date}",
-  "Say the colors aloud": "Kleuren voorlezen",
   "This browser cannot speak": "Deze browser kan niet spreken",
   "Mute": "Dempen",
   "Reaction": "Reactie",
   "Fast": "Snel",
   "Normal": "Normaal",
   "Calm": "Rustig",
-  "Speech": "Spraak",
   "Display": "Weergave",
   "App": "App",
   "To install, tap “Share” and then “Add to Home Screen”": "Tik om te installeren op ‘Deel’ en dan op ‘Zet op beginscherm’",
@@ -65,5 +63,11 @@
   "Double-tap to remove the frame": "Dubbeltik om het kader te verwijderen",
   "New version available, tap to update": "Nieuwe versie beschikbaar, tik om bij te werken",
   "Remove the frame": "Kader verwijderen",
-  "Install as an app: works offline, no account, no app store": "Installeren als app: werkt offline, zonder account, zonder appstore"
+  "Install as an app: works offline, no account, no app store": "Installeren als app: werkt offline, zonder account, zonder appstore",
+  "Sound": "Geluid",
+  "Make colors audible": "Kleuren hoorbaar maken",
+  "Output": "Uitvoer",
+  "Voice": "Stem",
+  "Tones": "Tonen",
+  "Melodies": "Melodieën"
 }

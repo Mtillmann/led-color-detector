@@ -37,14 +37,12 @@
   "Source code on GitHub": "Kildekode på GitHub",
   "Version: local copy": "Version: lokal kopi",
   "Version {commit}, on this device since {date}": "Version {commit}, på denne enhed siden {date}",
-  "Say the colors aloud": "Læs farverne højt",
   "This browser cannot speak": "Denne browser kan ikke tale",
   "Mute": "Slå lyden fra",
   "Reaction": "Reaktion",
   "Fast": "Hurtig",
   "Normal": "Normal",
   "Calm": "Rolig",
-  "Speech": "Tale",
   "Display": "Visning",
   "App": "App",
   "To install, tap “Share” and then “Add to Home Screen”": "Installer ved at trykke på »Del« og derefter »Føj til hjemmeskærm«",
@@ -65,5 +63,11 @@
   "Double-tap to remove the frame": "Dobbelttryk for at fjerne rammen",
   "New version available, tap to update": "Ny version klar, tryk for at opdatere",
   "Remove the frame": "Fjern rammen",
-  "Install as an app: works offline, no account, no app store": "Installer som app: virker offline, uden konto, uden appbutik"
+  "Install as an app: works offline, no account, no app store": "Installer som app: virker offline, uden konto, uden appbutik",
+  "Sound": "Lyd",
+  "Make colors audible": "Gør farverne hørbare",
+  "Output": "Type",
+  "Voice": "Stemme",
+  "Tones": "Toner",
+  "Melodies": "Melodier"
 }

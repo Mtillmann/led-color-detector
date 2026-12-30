@@ -2,7 +2,7 @@
 // Online the files always come from the server, so there is no version to update here.
 const CACHE = 'led-detector';
 const FILES = [
-  './', 'camera.js', 'frame.js', 'gpu.js', 'i18n.js', 'layout.js', 'leds.js', 'motion.js', 'points.js', 'speech.js', 'toast.js', 'partials/settings.html', 'version.txt',
+  './', 'camera.js', 'frame.js', 'gpu.js', 'i18n.js', 'layout.js', 'leds.js', 'motion.js', 'points.js', 'sounds.js', 'speech.js', 'toast.js', 'partials/settings.html', 'version.txt',
   'vendor/basecoat/basecoat.min.css', 'vendor/htmx/htmx.min.js',
   ...['de', 'fr', 'es', 'it', 'pt', 'nl', 'pl', 'sv', 'da', 'no', 'fi', 'tr', 'ru', 'uk', 'cs', 'ar', 'hi', 'id', 'vi', 'zh', 'ja', 'ko']
     .map((language) => `languages/${language}.json`),
