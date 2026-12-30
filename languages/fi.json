@@ -54,5 +54,7 @@
   "Install app": "Asenna sovellus",
   "Works offline, too": "Toimii myös offline-tilassa",
   "Installation": "Asennus",
-  "About": "Tietoja sovelluksesta"
+  "About": "Tietoja sovelluksesta",
+  "Tracking": "Seuranta",
+  "Performance": "Suorituskyky"
 }

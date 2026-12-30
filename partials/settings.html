@@ -7,8 +7,8 @@
     <button type="button" role="tab" id="tab-app" aria-controls="panel-app" aria-selected="false" tabindex="-1">App</button>
   </div>
   <div role="tabpanel" id="panel-general" aria-labelledby="tab-general">
-    <section data-needs="speech">
-      <h3>Speech</h3>
+    <fieldset data-needs="speech">
+      <legend>Speech</legend>
       <label class="label"><input type="checkbox" class="input" data-setting="speech"> Say the colors aloud</label>
       <label class="label">Reaction
         <select class="select" data-reaction>
@@ -18,9 +18,9 @@
         </select>
       </label>
       <p data-speech-error hidden>This browser cannot speak</p>
-    </section>
-    <section>
-      <h3>Display</h3>
+    </fieldset>
+    <fieldset>
+      <legend>Display</legend>
       <label class="label"><input type="checkbox" class="input" data-setting="charts"> Show charts for blinking LEDs</label>
       <label class="label">Language
         <select class="select" data-language>
@@ -50,31 +50,43 @@
           <option value="ko" lang="ko">한국어</option>
         </select>
       </label>
-    </section>
+    </fieldset>
   </div>
   <div role="tabpanel" id="panel-camera" aria-labelledby="tab-camera" hidden>
-    <select class="select" data-cameras aria-label="Camera"></select>
-    <ul data-camera></ul>
-    <label class="label" data-needs="brightness">Brightness <input type="range" data-brightness></label>
-    <label class="label" data-needs="brightness"><input type="checkbox" class="input" data-setting="slider"> Show brightness slider on the main screen</label>
+    <fieldset>
+      <legend>Camera</legend>
+      <select class="select" data-cameras aria-label="Camera"></select>
+      <ul data-camera></ul>
+    </fieldset>
+    <fieldset data-needs="brightness">
+      <legend>Brightness</legend>
+      <input type="range" data-brightness aria-label="Brightness">
+      <label class="label"><input type="checkbox" class="input" data-setting="slider"> Show brightness slider on the main screen</label>
+    </fieldset>
   </div>
   <div role="tabpanel" id="panel-advanced" aria-labelledby="tab-advanced" hidden>
-    <label class="label"><input type="checkbox" class="input" data-setting="tracking"> Track the surroundings (only with charts, needs more power)</label>
-    <label class="label"><input type="checkbox" class="input" data-setting="points"> Show the tracking in the picture</label>
-    <label class="label"><input type="checkbox" class="input" data-setting="fps"> Show fps counter</label>
-    <label class="label"><input type="checkbox" class="input" data-setting="stats"> Show performance</label>
+    <fieldset>
+      <legend>Tracking</legend>
+      <label class="label"><input type="checkbox" class="input" data-setting="tracking"> Track the surroundings (only with charts, needs more power)</label>
+      <label class="label"><input type="checkbox" class="input" data-setting="points"> Show the tracking in the picture</label>
+    </fieldset>
+    <fieldset>
+      <legend>Performance</legend>
+      <label class="label"><input type="checkbox" class="input" data-setting="fps"> Show fps counter</label>
+      <label class="label"><input type="checkbox" class="input" data-setting="stats"> Show performance</label>
+    </fieldset>
   </div>
   <div role="tabpanel" id="panel-app" aria-labelledby="tab-app" hidden>
-    <section>
-      <h3>Installation</h3>
+    <fieldset>
+      <legend>Installation</legend>
       <button type="button" class="btn" data-install hidden>Install app</button>
       <p data-install-text></p>
-    </section>
-    <section>
-      <h3>About</h3>
+    </fieldset>
+    <fieldset>
+      <legend>About</legend>
       <p data-version></p>
       <p><a href="https://github.com/Mtillmann/led-color-detector" target="_blank" rel="noopener">Source code on GitHub</a></p>
-    </section>
+    </fieldset>
   </div>
 </div>
 <form method="dialog"><button class="btn">Done</button></form>

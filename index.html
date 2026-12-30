@@ -36,13 +36,12 @@
   #mute-button[hidden], #mute-button[aria-pressed=true] .on, #mute-button[aria-pressed=false] .off { display: none; }
   #settings > div { gap: 1rem; }
   #settings [hidden] { display: none !important; }
-  #settings section { display: grid; gap: .75rem; }
-  #settings section + section { border-top: 1px solid #fff3; padding-top: 1rem; }
+  #settings fieldset { display: grid; gap: .75rem; min-width: 0; border: 1px solid #fff3; border-radius: .5rem; padding: .5rem .75rem .75rem; }
   #settings .select { width: 100%; }
   #settings [role=tablist] { width: 100%; }
   #settings [role=tab] { flex: 1 1 auto; padding-inline: .375rem; }
   #settings [role=tabpanel] { display: grid; gap: 1rem; align-content: start; min-height: 15rem; padding-top: .5rem; }
-  #settings h3 { font-size: .875rem; font-weight: 600; }
+  #settings legend { padding-inline: .375rem; margin-left: -.375rem; font-size: .875rem; font-weight: 600; }
   #settings li, #settings [data-install-text] { font-size: .875rem; }
   #settings [data-version] { font-size: .875rem; }
   #settings a { font-size: .875rem; text-decoration: underline; }
