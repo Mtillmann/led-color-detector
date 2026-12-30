@@ -43,7 +43,7 @@
   #settings [role=tab] { flex: 1 1 auto; padding-inline: .375rem; }
   #settings [role=tabpanel] { display: grid; gap: 1rem; align-content: start; min-height: 15rem; padding-top: .5rem; }
   #settings h3 { font-size: .875rem; font-weight: 600; }
-  #settings li { font-size: .875rem; }
+  #settings li, #settings [data-install-text] { font-size: .875rem; }
   #settings [data-version] { font-size: .875rem; }
   #settings a { font-size: .875rem; text-decoration: underline; }
   #settings h2 { font-size: 1.125rem; font-weight: 600; }
@@ -68,6 +68,11 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="on" d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/><path class="off" d="m16 9 6 6M22 9l-6 6"/></svg>
   </button>
 </div>
+<script>
+// Chrome may send this before the module below is ready
+let installPrompt = null;
+addEventListener('beforeinstallprompt', (event) => { installPrompt = event; });
+</script>
 <script type="module">
 import { constraintsFor, openCamera, recommendCamera } from './camera.js';
 import { createGpu } from './gpu.js';
@@ -253,12 +258,38 @@ dialog.addEventListener('htmx:afterSwap', () => {
   dialog.dir = direction;
   translate(dialog);
   showVersion();
+  showInstall();
   showSettings();
   showCamera();
   showCameras();
   dialog.showModal();
 });
 showSettings();
+
+let installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+function showInstall() {
+  const button = document.querySelector('[data-install]');
+  if (!button) return;
+  const isApple = /iPhone|iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  button.hidden = installed || !installPrompt;
+  document.querySelector('[data-install-text]').textContent = t(installed ? 'Installed, also works without internet'
+    : installPrompt ? 'Then it also works without internet'
+      : isApple ? 'To install, tap “Share” and then “Add to Home Screen”'
+        : 'To install, choose “Install app” or “Add to Home screen” in the browser menu');
+}
+addEventListener('beforeinstallprompt', showInstall);
+addEventListener('appinstalled', () => {
+  installed = true;
+  showInstall();
+});
+dialog.addEventListener('click', async ({ target }) => {
+  if (!target.matches('[data-install]')) return;
+  const prompt = installPrompt;
+  installPrompt = null; // can only be used once
+  await prompt.prompt();
+  await prompt.userChoice;
+  showInstall();
+});
 
 function showTab(tab) {
   for (const other of dialog.querySelectorAll('[role=tab]')) {

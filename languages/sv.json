@@ -1,7 +1,6 @@
 {
   "General": "Allmänt",
   "Advanced": "Avancerat",
-  "Info": "Info",
   "Language": "Språk",
   "Automatic": "Automatiskt",
   "Red": "Röd",
@@ -47,5 +46,11 @@
   "Normal": "Normal",
   "Calm": "Lugn",
   "Speech": "Tal",
-  "Display": "Visning"
+  "Display": "Visning",
+  "App": "App",
+  "Install app": "Installera appen",
+  "Then it also works without internet": "Då fungerar den även utan internet",
+  "Installed, also works without internet": "Installerad, fungerar även utan internet",
+  "To install, tap “Share” and then “Add to Home Screen”": "Installera genom att trycka på ”Dela” och sedan ”Lägg till på hemskärmen”",
+  "To install, choose “Install app” or “Add to Home screen” in the browser menu": "Installera genom att välja ”Installera app” eller ”Lägg till på startskärmen” i webbläsarens meny"
 }

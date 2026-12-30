@@ -1,7 +1,6 @@
 {
   "General": "Chung",
   "Advanced": "Nâng cao",
-  "Info": "Thông tin",
   "Language": "Ngôn ngữ",
   "Automatic": "Tự động",
   "Red": "Đỏ",
@@ -47,5 +46,11 @@
   "Normal": "Bình thường",
   "Calm": "Chậm rãi",
   "Speech": "Giọng nói",
-  "Display": "Hiển thị"
+  "Display": "Hiển thị",
+  "App": "App",
+  "Install app": "Cài đặt ứng dụng",
+  "Then it also works without internet": "Sau đó dùng được cả khi không có internet",
+  "Installed, also works without internet": "Đã cài đặt, dùng được cả khi không có internet",
+  "To install, tap “Share” and then “Add to Home Screen”": "Để cài đặt, chạm “Chia sẻ” rồi “Thêm vào MH chính”",
+  "To install, choose “Install app” or “Add to Home screen” in the browser menu": "Để cài đặt, chọn “Cài đặt ứng dụng” hoặc “Thêm vào màn hình chính” trong menu trình duyệt"
 }

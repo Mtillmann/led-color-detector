@@ -1,7 +1,6 @@
 {
   "General": "عام",
   "Advanced": "متقدم",
-  "Info": "معلومات",
   "Language": "اللغة",
   "Automatic": "تلقائي",
   "Red": "أحمر",
@@ -47,5 +46,11 @@
   "Normal": "عادية",
   "Calm": "هادئة",
   "Speech": "النطق",
-  "Display": "العرض"
+  "Display": "العرض",
+  "App": "التطبيق",
+  "Install app": "تثبيت التطبيق",
+  "Then it also works without internet": "بعدها يعمل أيضًا بدون إنترنت",
+  "Installed, also works without internet": "مثبّت، ويعمل أيضًا بدون إنترنت",
+  "To install, tap “Share” and then “Add to Home Screen”": "للتثبيت، المس «مشاركة» ثم «إضافة إلى الشاشة الرئيسية»",
+  "To install, choose “Install app” or “Add to Home screen” in the browser menu": "للتثبيت، اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية» من قائمة المتصفح"
 }

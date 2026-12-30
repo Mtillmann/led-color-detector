@@ -1,7 +1,6 @@
 {
   "General": "Общие",
   "Advanced": "Ещё",
-  "Info": "Инфо",
   "Language": "Язык",
   "Automatic": "Автоматически",
   "Red": "Красный",
@@ -47,5 +46,11 @@
   "Normal": "Обычная",
   "Calm": "Спокойная",
   "Speech": "Речь",
-  "Display": "Экран"
+  "Display": "Экран",
+  "App": "App",
+  "Install app": "Установить приложение",
+  "Then it also works without internet": "Тогда оно работает и без интернета",
+  "Installed, also works without internet": "Установлено, работает и без интернета",
+  "To install, tap “Share” and then “Add to Home Screen”": "Чтобы установить, нажмите «Поделиться», затем «На экран „Домой“»",
+  "To install, choose “Install app” or “Add to Home screen” in the browser menu": "Чтобы установить, выберите в меню браузера «Установить приложение» или «Добавить на главный экран»"
 }

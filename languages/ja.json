@@ -1,7 +1,6 @@
 {
   "General": "一般",
   "Advanced": "詳細",
-  "Info": "情報",
   "Language": "言語",
   "Automatic": "自動",
   "Red": "赤",
@@ -47,5 +46,11 @@
   "Normal": "普通",
   "Calm": "ゆっくり",
   "Speech": "音声",
-  "Display": "表示"
+  "Display": "表示",
+  "App": "アプリ",
+  "Install app": "アプリをインストール",
+  "Then it also works without internet": "インターネットなしでも使えるようになります",
+  "Installed, also works without internet": "インストール済み、インターネットなしでも使えます",
+  "To install, tap “Share” and then “Add to Home Screen”": "インストールするには「共有」、次に「ホーム画面に追加」をタップします",
+  "To install, choose “Install app” or “Add to Home screen” in the browser menu": "インストールするには、ブラウザのメニューで「アプリをインストール」または「ホーム画面に追加」を選びます"
 }

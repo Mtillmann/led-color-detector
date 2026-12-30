@@ -4,7 +4,7 @@
     <button type="button" role="tab" id="tab-general" aria-controls="panel-general" aria-selected="true">General</button>
     <button type="button" role="tab" id="tab-camera" aria-controls="panel-camera" aria-selected="false" tabindex="-1">Camera</button>
     <button type="button" role="tab" id="tab-advanced" aria-controls="panel-advanced" aria-selected="false" tabindex="-1">Advanced</button>
-    <button type="button" role="tab" id="tab-info" aria-controls="panel-info" aria-selected="false" tabindex="-1">Info</button>
+    <button type="button" role="tab" id="tab-app" aria-controls="panel-app" aria-selected="false" tabindex="-1">App</button>
   </div>
   <div role="tabpanel" id="panel-general" aria-labelledby="tab-general">
     <section data-needs="speech">
@@ -64,7 +64,11 @@
     <label class="label"><input type="checkbox" class="input" data-setting="fps"> Show fps counter</label>
     <label class="label"><input type="checkbox" class="input" data-setting="stats"> Show performance</label>
   </div>
-  <div role="tabpanel" id="panel-info" aria-labelledby="tab-info" hidden>
+  <div role="tabpanel" id="panel-app" aria-labelledby="tab-app" hidden>
+    <section>
+      <button type="button" class="btn" data-install hidden>Install app</button>
+      <p data-install-text></p>
+    </section>
     <p><a href="https://github.com/Mtillmann/led-color-detector" target="_blank" rel="noopener">Source code on GitHub</a></p>
     <p data-version></p>
   </div>

@@ -1,7 +1,6 @@
 {
   "General": "Yleiset",
   "Advanced": "Lisää",
-  "Info": "Tietoja",
   "Language": "Kieli",
   "Automatic": "Automaattinen",
   "Red": "Punainen",
@@ -47,5 +46,11 @@
   "Normal": "Normaali",
   "Calm": "Rauhallinen",
   "Speech": "Puhe",
-  "Display": "Näyttö"
+  "Display": "Näyttö",
+  "App": "Appi",
+  "Install app": "Asenna sovellus",
+  "Then it also works without internet": "Silloin se toimii myös ilman internetiä",
+  "Installed, also works without internet": "Asennettu, toimii myös ilman internetiä",
+  "To install, tap “Share” and then “Add to Home Screen”": "Asenna napauttamalla ”Jaa” ja sitten ”Lisää Koti-valikkoon”",
+  "To install, choose “Install app” or “Add to Home screen” in the browser menu": "Asenna valitsemalla selaimen valikosta ”Asenna sovellus” tai ”Lisää aloitusnäytölle”"
 }

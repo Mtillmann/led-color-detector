@@ -1,7 +1,6 @@
 {
   "General": "常规",
   "Advanced": "高级",
-  "Info": "信息",
   "Language": "语言",
   "Automatic": "自动",
   "Red": "红色",
@@ -47,5 +46,11 @@
   "Normal": "正常",
   "Calm": "平缓",
   "Speech": "语音",
-  "Display": "显示"
+  "Display": "显示",
+  "App": "应用",
+  "Install app": "安装应用",
+  "Then it also works without internet": "安装后没有网络也能使用",
+  "Installed, also works without internet": "已安装，没有网络也能使用",
+  "To install, tap “Share” and then “Add to Home Screen”": "如需安装，请点按“共享”，然后点按“添加到主屏幕”",
+  "To install, choose “Install app” or “Add to Home screen” in the browser menu": "如需安装，请在浏览器菜单中选择“安装应用”或“添加到主屏幕”"
 }

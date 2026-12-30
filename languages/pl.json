@@ -1,7 +1,6 @@
 {
   "General": "Ogólne",
   "Advanced": "Więcej",
-  "Info": "Info",
   "Language": "Język",
   "Automatic": "Automatycznie",
   "Red": "Czerwony",
@@ -47,5 +46,11 @@
   "Normal": "Normalna",
   "Calm": "Spokojna",
   "Speech": "Mowa",
-  "Display": "Ekran"
+  "Display": "Ekran",
+  "App": "App",
+  "Install app": "Zainstaluj aplikację",
+  "Then it also works without internet": "Wtedy działa też bez internetu",
+  "Installed, also works without internet": "Zainstalowana, działa też bez internetu",
+  "To install, tap “Share” and then “Add to Home Screen”": "Aby zainstalować, stuknij „Udostępnij”, a potem „Do ekranu początkowego”",
+  "To install, choose “Install app” or “Add to Home screen” in the browser menu": "Aby zainstalować, wybierz w menu przeglądarki „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”"
 }

@@ -1,7 +1,6 @@
 {
   "General": "General",
   "Advanced": "Avanzado",
-  "Info": "Info",
   "Language": "Idioma",
   "Automatic": "Automático",
   "Red": "Rojo",
@@ -47,5 +46,11 @@
   "Normal": "Normal",
   "Calm": "Tranquila",
   "Speech": "Voz",
-  "Display": "Pantalla"
+  "Display": "Pantalla",
+  "App": "App",
+  "Install app": "Instalar la app",
+  "Then it also works without internet": "Así también funciona sin internet",
+  "Installed, also works without internet": "Instalada, también funciona sin internet",
+  "To install, tap “Share” and then “Add to Home Screen”": "Para instalar, toca «Compartir» y luego «Añadir a pantalla de inicio»",
+  "To install, choose “Install app” or “Add to Home screen” in the browser menu": "Para instalar, elige «Instalar aplicación» o «Añadir a pantalla de inicio» en el menú del navegador"
 }

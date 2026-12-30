@@ -1,7 +1,6 @@
 {
   "General": "Algemeen",
   "Advanced": "Extra",
-  "Info": "Info",
   "Language": "Taal",
   "Automatic": "Automatisch",
   "Red": "Rood",
@@ -47,5 +46,11 @@
   "Normal": "Normaal",
   "Calm": "Rustig",
   "Speech": "Spraak",
-  "Display": "Weergave"
+  "Display": "Weergave",
+  "App": "App",
+  "Install app": "App installeren",
+  "Then it also works without internet": "Dan werkt hij ook zonder internet",
+  "Installed, also works without internet": "Geïnstalleerd, werkt ook zonder internet",
+  "To install, tap “Share” and then “Add to Home Screen”": "Tik om te installeren op ‘Deel’ en dan op ‘Zet op beginscherm’",
+  "To install, choose “Install app” or “Add to Home screen” in the browser menu": "Kies om te installeren ‘App installeren’ of ‘Toevoegen aan startscherm’ in het browsermenu"
 }
