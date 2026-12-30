@@ -125,8 +125,9 @@ function setUpBrightness(track) {
   const name = ['exposureCompensation', 'brightness'].find((key) => caps[key]?.min < caps[key]?.max);
   if (!name) return;
   const { min, max } = caps[name];
-  let busy = false, again = false;
+  let busy = false, again = false, released = false;
   const apply = async () => {
+    if (released) return;
     again = busy;
     if (busy) return;
     busy = true;
@@ -151,7 +152,21 @@ function setUpBrightness(track) {
       localStorage.setItem('led-detector:brightness', value);
       apply();
     },
+    /** Some webcams keep the value for all other apps, so they have to get their own one back. */
+    async restore() {
+      released = true;
+      const reset = track.applyConstraints({ ...constraintsFor(id), advanced: [{ [name]: original }] });
+      // Whoever wants the camera next must not wait forever
+      if (await Promise.race([reset.then(() => true, () => false), new Promise((resolve) => setTimeout(resolve, 1000))])) localStorage.removeItem(key);
+    },
   };
+  const { deviceId: id, [name]: current } = track.getSettings();
+  // Still stored if the page could not give it back the last time, e.g. after a crash
+  const key = `led-detector:original:${id}`, kept = localStorage.getItem(key);
+  // Older versions never gave it back. The value of the camera itself is usually in the middle
+  const ours = current === undefined || Math.abs(current - control.value) <= control.step;
+  const original = kept !== null ? Number(kept) : ours ? (min + max) / 2 : current;
+  localStorage.setItem(key, original);
   brightness = control;
   apply();
 }
@@ -527,10 +542,17 @@ function drawLabels(leds, now, width, height, points) {
   }
 }
 
-/** Starts the chosen camera, or the rear one. */
+/** Gives the camera back, also its brightness. */
+let stopping = Promise.resolve();
 function stop() {
-  for (const track of video.srcObject?.getTracks() ?? []) track.stop();
+  const stream = video.srcObject, control = brightness;
   video.srcObject = null;
+  brightness = null;
+  if (stream) {
+    const restored = control?.restore(); // at once, because the page may be about to close
+    stopping = stopping.then(() => restored).catch(console.warn).then(() => { for (const track of stream.getTracks()) track.stop(); });
+  }
+  return stopping;
 }
 
 let starts = 0;
@@ -567,11 +589,12 @@ async function keepAwake() {
   awake = await navigator.wakeLock?.request('screen').catch(() => null); // e.g. refused when the battery is low
 }
 
+/** Starts the chosen camera, or the rear one. */
 async function start() {
   const current = ++starts;
   // Phones can only open one camera at a time, so a hidden page must not keep it from others
-  stop();
-  if (document.hidden) return;
+  await stop();
+  if (document.hidden || current !== starts) return;
   try {
     analyze ??= createGpu();
     brightness = null;
