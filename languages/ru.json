@@ -38,7 +38,6 @@
   "Version: local copy": "Версия: локальная копия",
   "Version {commit}, on this device since {date}": "Версия {commit}, на этом устройстве с {date}",
   "Say the colors aloud": "Произносить цвета вслух",
-  "Tap the screen to turn on the sound": "Коснитесь экрана, чтобы включить звук",
   "This browser cannot speak": "Этот браузер не умеет говорить",
   "Mute": "Выключить звук",
   "Reaction": "Реакция",
@@ -56,5 +55,13 @@
   "Installation": "Установка",
   "About": "О приложении",
   "Tracking": "Отслеживание",
-  "Performance": "Производительность"
+  "Performance": "Производительность",
+  "Tap to unmute": "Коснитесь экрана, чтобы включить звук",
+  "Detection": "Распознавание",
+  "Drag a frame to only watch that area": "Обвести рамкой, чтобы следить только за этой областью",
+  "Notices": "Уведомления",
+  "Bottom": "Внизу",
+  "Top": "Вверху",
+  "Double-tap to remove the frame": "Коснитесь дважды, чтобы убрать рамку",
+  "New version available, tap to update": "Доступна новая версия, коснитесь, чтобы обновить"
 }

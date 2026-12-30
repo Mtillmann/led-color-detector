@@ -38,7 +38,6 @@
   "Version: local copy": "Version: lokal kopi",
   "Version {commit}, on this device since {date}": "Version {commit}, på denne enhed siden {date}",
   "Say the colors aloud": "Læs farverne højt",
-  "Tap the screen to turn on the sound": "Tryk på skærmen for at slå lyden til",
   "This browser cannot speak": "Denne browser kan ikke tale",
   "Mute": "Slå lyden fra",
   "Reaction": "Reaktion",
@@ -56,5 +55,13 @@
   "Installation": "Installation",
   "About": "Om appen",
   "Tracking": "Sporing",
-  "Performance": "Ydeevne"
+  "Performance": "Ydeevne",
+  "Tap to unmute": "Tryk på skærmen for at slå lyden til",
+  "Detection": "Registrering",
+  "Drag a frame to only watch that area": "Træk en ramme for kun at overvåge det område",
+  "Notices": "Meddelelser",
+  "Bottom": "Nederst",
+  "Top": "Øverst",
+  "Double-tap to remove the frame": "Dobbelttryk for at fjerne rammen",
+  "New version available, tap to update": "Ny version klar, tryk for at opdatere"
 }

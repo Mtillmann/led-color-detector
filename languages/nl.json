@@ -38,7 +38,6 @@
   "Version: local copy": "Versie: lokale kopie",
   "Version {commit}, on this device since {date}": "Versie {commit}, op dit apparaat sinds {date}",
   "Say the colors aloud": "Kleuren voorlezen",
-  "Tap the screen to turn on the sound": "Tik op het scherm om het geluid aan te zetten",
   "This browser cannot speak": "Deze browser kan niet spreken",
   "Mute": "Dempen",
   "Reaction": "Reactie",
@@ -56,5 +55,13 @@
   "Installation": "Installatie",
   "About": "Over de app",
   "Tracking": "Tracking",
-  "Performance": "Prestaties"
+  "Performance": "Prestaties",
+  "Tap to unmute": "Tik op het scherm om het geluid aan te zetten",
+  "Detection": "Detectie",
+  "Drag a frame to only watch that area": "Kader tekenen om alleen dat gebied te volgen",
+  "Notices": "Meldingen",
+  "Bottom": "Onder",
+  "Top": "Boven",
+  "Double-tap to remove the frame": "Dubbeltik om het kader te verwijderen",
+  "New version available, tap to update": "Nieuwe versie beschikbaar, tik om bij te werken"
 }

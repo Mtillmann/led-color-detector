@@ -20,12 +20,17 @@ function warmName(hue) {
 /**
  * Finds red, orange, yellow, green and blue lights in the cells from gpu.js.
  * Cells of one group that are close together count as one light.
+ * frame: only look in this part of the picture, { left, top, right, bottom }
  */
-export function findLeds({ cells, columns, rows }, minPixels = 4) {
+export function findLeds({ cells, columns, rows }, frame = null, minPixels = 4) {
+  const isInside = (key) => {
+    const x = (key % columns + 0.5) * CELL, y = (Math.floor(key / columns) + 0.5) * CELL;
+    return !frame || (x >= frame.left && x <= frame.right && y >= frame.top && y <= frame.bottom);
+  };
   const leds = [];
   GROUPS.forEach((group, number) => {
     const start = number * columns * rows, open = new Set();
-    for (let key = 0; key < columns * rows; key++) if (cells[(start + key) * 4]) open.add(key);
+    for (let key = 0; key < columns * rows; key++) if (cells[(start + key) * 4] && isInside(key)) open.add(key);
     for (const first of open) {
       const stack = [first];
       let pixels = 0, sumX = 0, sumY = 0, sumHue = 0;

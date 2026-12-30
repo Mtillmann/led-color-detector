@@ -70,6 +70,7 @@ It then has its own icon, opens without the browser's address bar, and works wit
 |---|---|---|
 | Say the colors aloud | off | says "Green" when a light goes on and "Green, Green, Green" when it starts to blink, e.g. to hear whether pairing worked; keeps the screen on |
 | Reaction | normal | how long to wait before saying something: fast, normal or calm |
+| Drag a frame to only watch that area | on | drag over the picture; lights outside the frame are ignored, a double tap removes it |
 | Show charts for blinking LEDs | off | without charts, labels come and go immediately with the light |
 | Track the surroundings | on | finds blinking LEDs again after the camera moved; only works with charts |
 | Show the tracking in the picture | off | |
@@ -78,6 +79,7 @@ It then has its own icon, opens without the browser's address bar, and works wit
 | Show brightness slider on the main screen | on | |
 | Brightness | 10% | only if the camera supports it |
 | Camera | rear camera | the recommended one is marked |
+| Notices | bottom | where small notices appear |
 
 Settings are stored in the browser's `localStorage` under `led-detector:`.
 
@@ -102,6 +104,8 @@ A second shader compares the edges of two pictures to measure how far the camera
 | `index.html` | page, settings and drawing |
 | `camera.js` | opens and recommends cameras |
 | `i18n.js` | picks the language and translates |
+| `frame.js` | frame that limits the detection |
+| `toast.js` | small notices |
 | `speech.js` | says the colors aloud |
 | `languages/` | texts in every language |
 | `gpu.js` | shaders |

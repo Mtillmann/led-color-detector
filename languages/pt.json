@@ -38,7 +38,6 @@
   "Version: local copy": "Versão: cópia local",
   "Version {commit}, on this device since {date}": "Versão {commit}, neste dispositivo desde {date}",
   "Say the colors aloud": "Dizer as cores em voz alta",
-  "Tap the screen to turn on the sound": "Toque na tela para ativar o som",
   "This browser cannot speak": "Este navegador não consegue falar",
   "Mute": "Silenciar",
   "Reaction": "Reação",
@@ -56,5 +55,13 @@
   "Installation": "Instalação",
   "About": "Sobre o app",
   "Tracking": "Rastreamento",
-  "Performance": "Desempenho"
+  "Performance": "Desempenho",
+  "Tap to unmute": "Toque na tela para ativar o som",
+  "Detection": "Detecção",
+  "Drag a frame to only watch that area": "Desenhar uma moldura para observar só essa área",
+  "Notices": "Avisos",
+  "Bottom": "Embaixo",
+  "Top": "Em cima",
+  "Double-tap to remove the frame": "Toque duas vezes para remover a moldura",
+  "New version available, tap to update": "Nova versão disponível, toque para atualizar"
 }

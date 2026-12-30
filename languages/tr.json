@@ -38,7 +38,6 @@
   "Version: local copy": "Sürüm: yerel kopya",
   "Version {commit}, on this device since {date}": "Sürüm {commit}, bu cihazda şu tarihten beri: {date}",
   "Say the colors aloud": "Renkleri sesli söyle",
-  "Tap the screen to turn on the sound": "Sesi açmak için ekrana dokunun",
   "This browser cannot speak": "Bu tarayıcı konuşamıyor",
   "Mute": "Sesi kapat",
   "Reaction": "Tepki",
@@ -56,5 +55,13 @@
   "Installation": "Yükleme",
   "About": "Uygulama hakkında",
   "Tracking": "Takip",
-  "Performance": "Performans"
+  "Performance": "Performans",
+  "Tap to unmute": "Sesi açmak için ekrana dokunun",
+  "Detection": "Algılama",
+  "Drag a frame to only watch that area": "Yalnızca bir alanı izlemek için çerçeve çizin",
+  "Notices": "Bildirimler",
+  "Bottom": "Altta",
+  "Top": "Üstte",
+  "Double-tap to remove the frame": "Çerçeveyi kaldırmak için iki kez dokunun",
+  "New version available, tap to update": "Yeni sürüm var, güncellemek için dokunun"
 }

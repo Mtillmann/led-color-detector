@@ -38,7 +38,6 @@
   "Version: local copy": "Verze: místní kopie",
   "Version {commit}, on this device since {date}": "Verze {commit}, v tomto zařízení od {date}",
   "Say the colors aloud": "Říkat barvy nahlas",
-  "Tap the screen to turn on the sound": "Klepnutím na obrazovku zapnete zvuk",
   "This browser cannot speak": "Tento prohlížeč neumí mluvit",
   "Mute": "Ztlumit",
   "Reaction": "Reakce",
@@ -56,5 +55,13 @@
   "Installation": "Instalace",
   "About": "O aplikaci",
   "Tracking": "Sledování",
-  "Performance": "Výkon"
+  "Performance": "Výkon",
+  "Tap to unmute": "Klepnutím na obrazovku zapnete zvuk",
+  "Detection": "Rozpoznávání",
+  "Drag a frame to only watch that area": "Nakreslit rámeček a sledovat jen tuto oblast",
+  "Notices": "Oznámení",
+  "Bottom": "Dole",
+  "Top": "Nahoře",
+  "Double-tap to remove the frame": "Dvojitým klepnutím rámeček odstraníte",
+  "New version available, tap to update": "Je k dispozici nová verze, klepnutím aktualizujete"
 }

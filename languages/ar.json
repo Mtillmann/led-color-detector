@@ -38,7 +38,6 @@
   "Version: local copy": "الإصدار: نسخة محلية",
   "Version {commit}, on this device since {date}": "الإصدار {commit}، على هذا الجهاز منذ {date}",
   "Say the colors aloud": "نطق الألوان بصوت عالٍ",
-  "Tap the screen to turn on the sound": "المس الشاشة لتشغيل الصوت",
   "This browser cannot speak": "هذا المتصفح لا يستطيع التحدث",
   "Mute": "كتم الصوت",
   "Reaction": "الاستجابة",
@@ -56,5 +55,13 @@
   "Installation": "التثبيت",
   "About": "حول التطبيق",
   "Tracking": "التتبع",
-  "Performance": "الأداء"
+  "Performance": "الأداء",
+  "Tap to unmute": "المس الشاشة لتشغيل الصوت",
+  "Detection": "الكشف",
+  "Drag a frame to only watch that area": "ارسم إطارًا لمراقبة تلك المنطقة فقط",
+  "Notices": "الإشعارات",
+  "Bottom": "الأسفل",
+  "Top": "الأعلى",
+  "Double-tap to remove the frame": "انقر مرتين لإزالة الإطار",
+  "New version available, tap to update": "يتوفر إصدار جديد، المس للتحديث"
 }

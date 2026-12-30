@@ -38,7 +38,6 @@
   "Version: local copy": "版本：本地副本",
   "Version {commit}, on this device since {date}": "版本 {commit}，自 {date} 起在此设备上",
   "Say the colors aloud": "朗读颜色",
-  "Tap the screen to turn on the sound": "点按屏幕以开启声音",
   "This browser cannot speak": "此浏览器不支持语音朗读",
   "Mute": "静音",
   "Reaction": "反应",
@@ -56,5 +55,13 @@
   "Installation": "安装",
   "About": "关于应用",
   "Tracking": "跟踪",
-  "Performance": "性能"
+  "Performance": "性能",
+  "Tap to unmute": "点按屏幕以开启声音",
+  "Detection": "检测",
+  "Drag a frame to only watch that area": "拖出一个框，只观察该区域",
+  "Notices": "提示",
+  "Bottom": "底部",
+  "Top": "顶部",
+  "Double-tap to remove the frame": "双击可移除框",
+  "New version available, tap to update": "有新版本，点按即可更新"
 }

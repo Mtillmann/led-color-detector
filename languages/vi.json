@@ -38,7 +38,6 @@
   "Version: local copy": "Phiên bản: bản sao cục bộ",
   "Version {commit}, on this device since {date}": "Phiên bản {commit}, trên thiết bị này từ {date}",
   "Say the colors aloud": "Đọc to màu sắc",
-  "Tap the screen to turn on the sound": "Chạm vào màn hình để bật âm thanh",
   "This browser cannot speak": "Trình duyệt này không thể đọc thành tiếng",
   "Mute": "Tắt tiếng",
   "Reaction": "Phản ứng",
@@ -56,5 +55,13 @@
   "Installation": "Cài đặt ứng dụng",
   "About": "Giới thiệu",
   "Tracking": "Theo dõi",
-  "Performance": "Hiệu năng"
+  "Performance": "Hiệu năng",
+  "Tap to unmute": "Chạm vào màn hình để bật âm thanh",
+  "Detection": "Nhận diện",
+  "Drag a frame to only watch that area": "Kéo khung để chỉ theo dõi vùng đó",
+  "Notices": "Thông báo",
+  "Bottom": "Phía dưới",
+  "Top": "Phía trên",
+  "Double-tap to remove the frame": "Chạm hai lần để xóa khung",
+  "New version available, tap to update": "Có phiên bản mới, chạm để cập nhật"
 }

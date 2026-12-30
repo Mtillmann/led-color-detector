@@ -38,7 +38,6 @@
   "Version: local copy": "Wersja: kopia lokalna",
   "Version {commit}, on this device since {date}": "Wersja {commit}, na tym urządzeniu od {date}",
   "Say the colors aloud": "Czytaj kolory na głos",
-  "Tap the screen to turn on the sound": "Dotknij ekranu, aby włączyć dźwięk",
   "This browser cannot speak": "Ta przeglądarka nie potrafi mówić",
   "Mute": "Wycisz",
   "Reaction": "Reakcja",
@@ -56,5 +55,13 @@
   "Installation": "Instalacja",
   "About": "O aplikacji",
   "Tracking": "Śledzenie",
-  "Performance": "Wydajność"
+  "Performance": "Wydajność",
+  "Tap to unmute": "Dotknij ekranu, aby włączyć dźwięk",
+  "Detection": "Wykrywanie",
+  "Drag a frame to only watch that area": "Zaznacz ramką obszar, aby obserwować tylko jego",
+  "Notices": "Powiadomienia",
+  "Bottom": "Na dole",
+  "Top": "Na górze",
+  "Double-tap to remove the frame": "Stuknij dwukrotnie, aby usunąć ramkę",
+  "New version available, tap to update": "Dostępna nowa wersja, stuknij, aby zaktualizować"
 }

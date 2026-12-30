@@ -20,8 +20,12 @@
       <p data-speech-error hidden>This browser cannot speak</p>
     </fieldset>
     <fieldset>
-      <legend>Display</legend>
+      <legend>Detection</legend>
+      <label class="label"><input type="checkbox" class="input" data-setting="frame"> Drag a frame to only watch that area</label>
       <label class="label"><input type="checkbox" class="input" data-setting="charts"> Show charts for blinking LEDs</label>
+    </fieldset>
+    <fieldset>
+      <legend>Display</legend>
       <label class="label">Language
         <select class="select" data-language>
           <option value="">Automatic</option>
@@ -48,6 +52,12 @@
           <option value="zh" lang="zh">中文</option>
           <option value="ja" lang="ja">日本語</option>
           <option value="ko" lang="ko">한국어</option>
+        </select>
+      </label>
+      <label class="label">Notices
+        <select class="select" data-toasts>
+          <option value="bottom">Bottom</option>
+          <option value="top">Top</option>
         </select>
       </label>
     </fieldset>

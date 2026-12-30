@@ -38,7 +38,6 @@
   "Version: local copy": "Версія: локальна копія",
   "Version {commit}, on this device since {date}": "Версія {commit}, на цьому пристрої з {date}",
   "Say the colors aloud": "Промовляти кольори вголос",
-  "Tap the screen to turn on the sound": "Торкніться екрана, щоб увімкнути звук",
   "This browser cannot speak": "Цей браузер не вміє говорити",
   "Mute": "Вимкнути звук",
   "Reaction": "Реакція",
@@ -56,5 +55,13 @@
   "Installation": "Установлення",
   "About": "Про застосунок",
   "Tracking": "Відстеження",
-  "Performance": "Продуктивність"
+  "Performance": "Продуктивність",
+  "Tap to unmute": "Торкніться екрана, щоб увімкнути звук",
+  "Detection": "Розпізнавання",
+  "Drag a frame to only watch that area": "Обвести рамкою, щоб стежити лише за цією ділянкою",
+  "Notices": "Сповіщення",
+  "Bottom": "Внизу",
+  "Top": "Вгорі",
+  "Double-tap to remove the frame": "Торкніться двічі, щоб прибрати рамку",
+  "New version available, tap to update": "Доступна нова версія, торкніться, щоб оновити"
 }

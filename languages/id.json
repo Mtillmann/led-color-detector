@@ -38,7 +38,6 @@
   "Version: local copy": "Versi: salinan lokal",
   "Version {commit}, on this device since {date}": "Versi {commit}, di perangkat ini sejak {date}",
   "Say the colors aloud": "Ucapkan warna",
-  "Tap the screen to turn on the sound": "Ketuk layar untuk mengaktifkan suara",
   "This browser cannot speak": "Browser ini tidak dapat berbicara",
   "Mute": "Bisukan",
   "Reaction": "Reaksi",
@@ -56,5 +55,13 @@
   "Installation": "Instalasi",
   "About": "Tentang aplikasi",
   "Tracking": "Pelacakan",
-  "Performance": "Performa"
+  "Performance": "Performa",
+  "Tap to unmute": "Ketuk layar untuk mengaktifkan suara",
+  "Detection": "Deteksi",
+  "Drag a frame to only watch that area": "Tarik bingkai untuk memantau area itu saja",
+  "Notices": "Pemberitahuan",
+  "Bottom": "Bawah",
+  "Top": "Atas",
+  "Double-tap to remove the frame": "Ketuk dua kali untuk menghapus bingkai",
+  "New version available, tap to update": "Versi baru tersedia, ketuk untuk memperbarui"
 }

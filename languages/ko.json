@@ -38,7 +38,6 @@
   "Version: local copy": "버전: 로컬 사본",
   "Version {commit}, on this device since {date}": "버전 {commit}, 이 기기에서 {date}부터",
   "Say the colors aloud": "색상을 소리 내어 말하기",
-  "Tap the screen to turn on the sound": "소리를 켜려면 화면을 탭하세요",
   "This browser cannot speak": "이 브라우저는 음성 출력을 지원하지 않습니다",
   "Mute": "음소거",
   "Reaction": "반응",
@@ -56,5 +55,13 @@
   "Installation": "설치",
   "About": "앱 정보",
   "Tracking": "추적",
-  "Performance": "성능"
+  "Performance": "성능",
+  "Tap to unmute": "소리를 켜려면 화면을 탭하세요",
+  "Detection": "감지",
+  "Drag a frame to only watch that area": "프레임을 그려 그 영역만 지켜보기",
+  "Notices": "알림",
+  "Bottom": "아래",
+  "Top": "위",
+  "Double-tap to remove the frame": "두 번 탭하면 프레임이 제거됩니다",
+  "New version available, tap to update": "새 버전이 있습니다. 탭하여 업데이트하세요"
 }
