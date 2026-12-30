@@ -51,5 +51,8 @@
   "To install, tap “Share” and then “Add to Home Screen”": "Чтобы установить, нажмите «Поделиться», затем «На экран „Домой“»",
   "To install, choose “Install app” or “Add to Home screen” in the browser menu": "Чтобы установить, выберите в меню браузера «Установить приложение» или «Добавить на главный экран»",
   "Installed, works offline, too": "Установлено, работает и офлайн",
-  "Install for offline use": "Установить для работы офлайн"
+  "Install app": "Установить приложение",
+  "Works offline, too": "Работает и офлайн",
+  "Installation": "Установка",
+  "About": "О приложении"
 }

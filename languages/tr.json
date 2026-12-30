@@ -51,5 +51,8 @@
   "To install, tap “Share” and then “Add to Home Screen”": "Yüklemek için “Paylaş”a, ardından “Ana Ekrana Ekle”ye dokunun",
   "To install, choose “Install app” or “Add to Home screen” in the browser menu": "Yüklemek için tarayıcı menüsünde “Uygulamayı yükle” veya “Ana ekrana ekle”yi seçin",
   "Installed, works offline, too": "Yüklendi, çevrimdışı da çalışır",
-  "Install for offline use": "Çevrimdışı kullanım için yükle"
+  "Install app": "Uygulamayı yükle",
+  "Works offline, too": "Çevrimdışı da çalışır",
+  "Installation": "Yükleme",
+  "About": "Uygulama hakkında"
 }

@@ -51,5 +51,8 @@
   "To install, tap “Share” and then “Add to Home Screen”": "इंस्टॉल करने के लिए “शेयर करें” और फिर “होम स्क्रीन में जोड़ें” पर टैप करें",
   "To install, choose “Install app” or “Add to Home screen” in the browser menu": "इंस्टॉल करने के लिए ब्राउज़र मेन्यू में “ऐप इंस्टॉल करें” या “होम स्क्रीन पर जोड़ें” चुनें",
   "Installed, works offline, too": "इंस्टॉल है, ऑफ़लाइन भी चलता है",
-  "Install for offline use": "ऑफ़लाइन इस्तेमाल के लिए इंस्टॉल करें"
+  "Install app": "ऐप इंस्टॉल करें",
+  "Works offline, too": "ऑफ़लाइन भी चलता है",
+  "Installation": "इंस्टॉल",
+  "About": "ऐप के बारे में"
 }

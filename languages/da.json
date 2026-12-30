@@ -51,5 +51,8 @@
   "To install, tap “Share” and then “Add to Home Screen”": "Installer ved at trykke på »Del« og derefter »Føj til hjemmeskærm«",
   "To install, choose “Install app” or “Add to Home screen” in the browser menu": "Installer ved at vælge »Installer app« eller »Føj til startskærm« i browserens menu",
   "Installed, works offline, too": "Installeret, virker også offline",
-  "Install for offline use": "Installer til offlinebrug"
+  "Install app": "Installer app",
+  "Works offline, too": "Virker også offline",
+  "Installation": "Installation",
+  "About": "Om appen"
 }

@@ -51,5 +51,8 @@
   "To install, tap “Share” and then “Add to Home Screen”": "如需安装，请点按“共享”，然后点按“添加到主屏幕”",
   "To install, choose “Install app” or “Add to Home screen” in the browser menu": "如需安装，请在浏览器菜单中选择“安装应用”或“添加到主屏幕”",
   "Installed, works offline, too": "已安装，支持离线使用",
-  "Install for offline use": "安装以供离线使用"
+  "Install app": "安装应用",
+  "Works offline, too": "支持离线使用",
+  "Installation": "安装",
+  "About": "关于应用"
 }

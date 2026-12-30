@@ -51,5 +51,8 @@
   "To install, tap “Share” and then “Add to Home Screen”": "Per installare, tocca «Condividi» e poi «Aggiungi alla schermata Home»",
   "To install, choose “Install app” or “Add to Home screen” in the browser menu": "Per installare, scegli «Installa app» o «Aggiungi a schermata Home» nel menu del browser",
   "Installed, works offline, too": "Installata, funziona anche offline",
-  "Install for offline use": "Installa per l’uso offline"
+  "Install app": "Installa app",
+  "Works offline, too": "Funziona anche offline",
+  "Installation": "Installazione",
+  "About": "Informazioni"
 }

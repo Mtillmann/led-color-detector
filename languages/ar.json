@@ -51,5 +51,8 @@
   "To install, tap “Share” and then “Add to Home Screen”": "للتثبيت، المس «مشاركة» ثم «إضافة إلى الشاشة الرئيسية»",
   "To install, choose “Install app” or “Add to Home screen” in the browser menu": "للتثبيت، اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية» من قائمة المتصفح",
   "Installed, works offline, too": "مثبّت، ويعمل أيضًا دون اتصال",
-  "Install for offline use": "التثبيت للاستخدام دون اتصال"
+  "Install app": "تثبيت التطبيق",
+  "Works offline, too": "يعمل أيضًا دون اتصال",
+  "Installation": "التثبيت",
+  "About": "حول التطبيق"
 }
