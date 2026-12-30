@@ -49,8 +49,8 @@
   "Display": "Екран",
   "App": "App",
   "Install app": "Установити застосунок",
-  "Then it also works without internet": "Тоді він працює й без інтернету",
-  "Installed, also works without internet": "Установлено, працює й без інтернету",
   "To install, tap “Share” and then “Add to Home Screen”": "Щоб установити, торкніться «Поширити», потім «На початковий екран»",
-  "To install, choose “Install app” or “Add to Home screen” in the browser menu": "Щоб установити, виберіть у меню браузера «Установити додаток» або «Додати на головний екран»"
+  "To install, choose “Install app” or “Add to Home screen” in the browser menu": "Щоб установити, виберіть у меню браузера «Установити додаток» або «Додати на головний екран»",
+  "Works offline, too": "Працює й офлайн",
+  "Installed, works offline, too": "Установлено, працює й офлайн"
 }

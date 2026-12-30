@@ -49,8 +49,8 @@
   "Display": "Visning",
   "App": "App",
   "Install app": "Installer app",
-  "Then it also works without internet": "Så virker den også uden internet",
-  "Installed, also works without internet": "Installeret, virker også uden internet",
   "To install, tap “Share” and then “Add to Home Screen”": "Installer ved at trykke på »Del« og derefter »Føj til hjemmeskærm«",
-  "To install, choose “Install app” or “Add to Home screen” in the browser menu": "Installer ved at vælge »Installer app« eller »Føj til startskærm« i browserens menu"
+  "To install, choose “Install app” or “Add to Home screen” in the browser menu": "Installer ved at vælge »Installer app« eller »Føj til startskærm« i browserens menu",
+  "Works offline, too": "Virker også offline",
+  "Installed, works offline, too": "Installeret, virker også offline"
 }

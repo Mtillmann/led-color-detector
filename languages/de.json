@@ -49,8 +49,8 @@
   "Display": "Anzeige",
   "App": "App",
   "Install app": "App installieren",
-  "Then it also works without internet": "Dann geht sie auch ohne Internet",
-  "Installed, also works without internet": "Installiert, geht auch ohne Internet",
   "To install, tap “Share” and then “Add to Home Screen”": "Zum Installieren auf „Teilen“ tippen, dann „Zum Home-Bildschirm“",
-  "To install, choose “Install app” or “Add to Home screen” in the browser menu": "Zum Installieren im Browsermenü „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen"
+  "To install, choose “Install app” or “Add to Home screen” in the browser menu": "Zum Installieren im Browsermenü „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen",
+  "Works offline, too": "Funktioniert auch offline",
+  "Installed, works offline, too": "Installiert, funktioniert auch offline"
 }

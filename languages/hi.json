@@ -49,8 +49,8 @@
   "Display": "डिस्प्ले",
   "App": "ऐप",
   "Install app": "ऐप इंस्टॉल करें",
-  "Then it also works without internet": "फिर यह बिना इंटरनेट के भी चलता है",
-  "Installed, also works without internet": "इंस्टॉल है, बिना इंटरनेट के भी चलता है",
   "To install, tap “Share” and then “Add to Home Screen”": "इंस्टॉल करने के लिए “शेयर करें” और फिर “होम स्क्रीन में जोड़ें” पर टैप करें",
-  "To install, choose “Install app” or “Add to Home screen” in the browser menu": "इंस्टॉल करने के लिए ब्राउज़र मेन्यू में “ऐप इंस्टॉल करें” या “होम स्क्रीन पर जोड़ें” चुनें"
+  "To install, choose “Install app” or “Add to Home screen” in the browser menu": "इंस्टॉल करने के लिए ब्राउज़र मेन्यू में “ऐप इंस्टॉल करें” या “होम स्क्रीन पर जोड़ें” चुनें",
+  "Works offline, too": "ऑफ़लाइन भी चलता है",
+  "Installed, works offline, too": "इंस्टॉल है, ऑफ़लाइन भी चलता है"
 }

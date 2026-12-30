@@ -49,8 +49,8 @@
   "Display": "Zobrazení",
   "App": "App",
   "Install app": "Nainstalovat aplikaci",
-  "Then it also works without internet": "Pak funguje i bez internetu",
-  "Installed, also works without internet": "Nainstalováno, funguje i bez internetu",
   "To install, tap “Share” and then “Add to Home Screen”": "Pro instalaci klepněte na „Sdílet“ a pak na „Přidat na plochu“",
-  "To install, choose “Install app” or “Add to Home screen” in the browser menu": "Pro instalaci zvolte v nabídce prohlížeče „Nainstalovat aplikaci“ nebo „Přidat na plochu“"
+  "To install, choose “Install app” or “Add to Home screen” in the browser menu": "Pro instalaci zvolte v nabídce prohlížeče „Nainstalovat aplikaci“ nebo „Přidat na plochu“",
+  "Works offline, too": "Funguje i offline",
+  "Installed, works offline, too": "Nainstalováno, funguje i offline"
 }
