@@ -3,10 +3,14 @@ const MIN_SIZE = 24, DOUBLE_TAP = 400; // screen px, ms
 /**
  * Lets the user drag a frame over the element; a double tap removes it.
  * toPicture(x, y) turns screen into picture coordinates. isOn() tells whether frames can be drawn.
- * Returns a function that gives the frame as { left, top, right, bottom } or null.
+ * get() gives the frame as { left, top, right, bottom } or null.
  */
 export function createFrame(element, { toPicture, isOn, onDrawn, onRemoved }) {
   let frame = null, before = null, start = null, lastTap = 0;
+  const remove = () => {
+    frame = null;
+    onRemoved();
+  };
   element.style.touchAction = 'none'; // otherwise the browser scrolls or zooms instead
 
   element.addEventListener('pointerdown', (event) => {
@@ -33,8 +37,7 @@ export function createFrame(element, { toPicture, isOn, onDrawn, onRemoved }) {
       onDrawn();
     } else if (!moved) {
       if (frame && event.timeStamp - lastTap < DOUBLE_TAP) {
-        frame = null;
-        onRemoved();
+        remove();
       }
       lastTap = event.timeStamp;
     }
@@ -43,7 +46,7 @@ export function createFrame(element, { toPicture, isOn, onDrawn, onRemoved }) {
     if (start) frame = before;
     start = null;
   });
-  return () => (isOn() ? frame : null);
+  return { get: () => (isOn() ? frame : null), remove };
 }
 
 /** Darkens everything outside the frame. */

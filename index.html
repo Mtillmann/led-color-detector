@@ -18,6 +18,10 @@
   #fps.stats { display: grid; grid-template-columns: auto auto; gap: .25rem .5rem; align-items: center; font-size: 14px; }
   #fps[hidden] { display: none; }
   #fps svg { width: 90px; height: 20px; fill: none; stroke: #fff; }
+  /* Larger than it looks, so that it is easy to hit */
+  #frame-button { position: fixed; top: 0; left: 0; display: grid; place-items: center; width: 3rem; height: 3rem; cursor: pointer; }
+  #frame-button[hidden] { display: none; }
+  #frame-button svg { width: 2rem; height: 2rem; border: 2px solid #fff; border-radius: 50%; background: #000; fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; }
   #toasts { position: fixed; bottom: calc(5.25rem + env(safe-area-inset-bottom)); left: 1rem; right: 1rem; display: flex; flex-direction: column; align-items: center; gap: .5rem; pointer-events: none; }
   #toasts.top { top: calc(1rem + env(safe-area-inset-top)); bottom: auto; }
   #toasts > * { padding: .375rem .75rem; border: 1px solid #fff6; border-radius: 1rem; background: #000c; color: #fff; font-size: .875rem; text-align: center; }
@@ -56,6 +60,7 @@
 <p id="message" role="alert">Please allow the camera</p>
 <output id="fps"></output>
 <dialog id="settings" class="dialog" aria-label="Settings"><div></div></dialog>
+<button type="button" id="frame-button" aria-label="Remove the frame" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
 <div id="toasts" role="status"></div>
 <div id="bar">
   <label id="brightness" hidden>
@@ -374,7 +379,7 @@ function draw() {
   const accepted = analyze(video, width, height, mirrored, settings.charts && settings.tracking ? shown : null, (result) => {
     const ready = performance.now();
     stats.gpu += ready - sent;
-    shown = track(findLeds(result, frame()), time, result.motion);
+    shown = track(findLeds(result, frame.get()), time, result.motion);
     drawLabels(shown, time, width, height, settings.points ? followPoints(result, shown) : []);
     stats.cpu += performance.now() - ready;
     stats.done++;
@@ -423,6 +428,22 @@ const frame = createFrame(canvas, {
   onRemoved: () => hideToast('frame'),
 });
 
+const frameButton = document.querySelector('#frame-button');
+frameButton.addEventListener('click', () => {
+  frame.remove();
+  placeFrameButton();
+});
+/** At the top right corner of the frame, but always on the screen. */
+function placeFrameButton() {
+  const now = frame.get();
+  frameButton.hidden = !now;
+  if (!now) return;
+  const { zoom, cutX, cutY } = view(), half = frameButton.offsetWidth / 2;
+  const x = Math.min(canvas.clientWidth - half, Math.max(half, (now.right - cutX) * zoom));
+  const y = Math.min(canvas.clientHeight - document.querySelector('#bar').offsetHeight - half, Math.max(half, (now.top - cutY) * zoom));
+  frameButton.style.transform = `translate(${x - half}px, ${y - half}px)`;
+}
+
 function drawLabels(leds, now, width, height, points) {
   if (canvas.width !== width || canvas.height !== height) Object.assign(canvas, { width, height });
   context.clearRect(0, 0, width, height);
@@ -435,7 +456,8 @@ function drawLabels(leds, now, width, height, points) {
   context.font = `bold ${size}px system-ui, sans-serif`;
   context.textBaseline = 'middle';
   const chart = size * 6;
-  if (frame()) drawFrame(context, frame(), width, height, size);
+  if (frame.get()) drawFrame(context, frame.get(), width, height, size);
+  placeFrameButton();
   drawPoints(context, points, size);
   if (!settings.charts) {
     // Without history: only what is on in this picture
