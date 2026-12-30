@@ -65,9 +65,9 @@
   "Remove the frame": "Убрать рамку",
   "Install as an app: works offline, no account, no app store": "Установить как приложение: работает офлайн, без аккаунта, без магазина приложений",
   "Sound": "Звук",
-  "Make colors audible": "Озвучивать цвета",
   "Output": "Вид",
   "Voice": "Голос",
   "Tones": "Тоны",
-  "Melodies": "Мелодии"
+  "Melodies": "Мелодии",
+  "Off": "Выкл."
 }

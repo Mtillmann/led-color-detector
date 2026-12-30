@@ -65,9 +65,9 @@
   "Remove the frame": "Kader verwijderen",
   "Install as an app: works offline, no account, no app store": "Installeren als app: werkt offline, zonder account, zonder appstore",
   "Sound": "Geluid",
-  "Make colors audible": "Kleuren hoorbaar maken",
   "Output": "Uitvoer",
   "Voice": "Stem",
   "Tones": "Tonen",
-  "Melodies": "Melodieën"
+  "Melodies": "Melodieën",
+  "Off": "Uit"
 }

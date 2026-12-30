@@ -65,9 +65,9 @@
   "Remove the frame": "फ़्रेम हटाएँ",
   "Install as an app: works offline, no account, no app store": "ऐप के रूप में इंस्टॉल करें: ऑफ़लाइन चलता है, न खाता चाहिए, न ऐप स्टोर",
   "Sound": "ध्वनि",
-  "Make colors audible": "रंगों को ध्वनि से बताएँ",
   "Output": "प्रकार",
   "Voice": "आवाज़",
   "Tones": "टोन",
-  "Melodies": "धुनें"
+  "Melodies": "धुनें",
+  "Off": "बंद"
 }

@@ -65,9 +65,9 @@
   "Remove the frame": "Quitar el marco",
   "Install as an app: works offline, no account, no app store": "Instalar como app: funciona sin conexión, sin cuenta y sin tienda de apps",
   "Sound": "Sonido",
-  "Make colors audible": "Hacer audibles los colores",
   "Output": "Salida",
   "Voice": "Voz",
   "Tones": "Tonos",
-  "Melodies": "Melodías"
+  "Melodies": "Melodías",
+  "Off": "Desactivada"
 }

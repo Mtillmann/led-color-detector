@@ -65,9 +65,9 @@
   "Remove the frame": "移除框",
   "Install as an app: works offline, no account, no app store": "安装为应用：可离线使用，无需账号，无需应用商店",
   "Sound": "声音",
-  "Make colors audible": "用声音提示颜色",
   "Output": "类型",
   "Voice": "语音",
   "Tones": "音调",
-  "Melodies": "旋律"
+  "Melodies": "旋律",
+  "Off": "关闭"
 }

@@ -65,9 +65,9 @@
   "Remove the frame": "Odstranit rámeček",
   "Install as an app: works offline, no account, no app store": "Nainstalovat jako aplikaci: funguje offline, bez účtu, bez obchodu s aplikacemi",
   "Sound": "Zvuk",
-  "Make colors audible": "Ohlašovat barvy zvukem",
   "Output": "Typ",
   "Voice": "Hlas",
   "Tones": "Tóny",
-  "Melodies": "Melodie"
+  "Melodies": "Melodie",
+  "Off": "Vypnuto"
 }

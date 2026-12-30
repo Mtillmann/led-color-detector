@@ -65,9 +65,9 @@
   "Remove the frame": "Poista kehys",
   "Install as an app: works offline, no account, no app store": "Asenna sovelluksena: toimii offline-tilassa, ilman tiliä, ilman sovelluskauppaa",
   "Sound": "Ääni",
-  "Make colors audible": "Ilmaise värit äänellä",
   "Output": "Tyyppi",
   "Voice": "Puhe",
   "Tones": "Äänimerkit",
-  "Melodies": "Melodiat"
+  "Melodies": "Melodiat",
+  "Off": "Pois"
 }

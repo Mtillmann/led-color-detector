@@ -65,9 +65,9 @@
   "Remove the frame": "프레임 제거",
   "Install as an app: works offline, no account, no app store": "앱으로 설치: 오프라인에서 작동하며 계정도 앱 스토어도 필요 없습니다",
   "Sound": "소리",
-  "Make colors audible": "색상을 소리로 알림",
   "Output": "종류",
   "Voice": "음성",
   "Tones": "단음",
-  "Melodies": "멜로디"
+  "Melodies": "멜로디",
+  "Off": "끄기"
 }

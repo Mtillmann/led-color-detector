@@ -65,9 +65,9 @@
   "Remove the frame": "Ta bort ramen",
   "Install as an app: works offline, no account, no app store": "Installera som app: fungerar offline, utan konto, utan appbutik",
   "Sound": "Ljud",
-  "Make colors audible": "Gör färgerna hörbara",
   "Output": "Typ",
   "Voice": "Röst",
   "Tones": "Toner",
-  "Melodies": "Melodier"
+  "Melodies": "Melodier",
+  "Off": "Av"
 }

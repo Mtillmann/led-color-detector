@@ -65,9 +65,9 @@
   "Remove the frame": "Rimuovi il riquadro",
   "Install as an app: works offline, no account, no app store": "Installa come app: funziona offline, senza account, senza app store",
   "Sound": "Audio",
-  "Make colors audible": "Rendi udibili i colori",
   "Output": "Uscita",
   "Voice": "Voce",
   "Tones": "Toni",
-  "Melodies": "Melodie"
+  "Melodies": "Melodie",
+  "Off": "Disattivata"
 }

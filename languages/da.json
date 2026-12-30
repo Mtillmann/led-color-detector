@@ -65,9 +65,9 @@
   "Remove the frame": "Fjern rammen",
   "Install as an app: works offline, no account, no app store": "Installer som app: virker offline, uden konto, uden appbutik",
   "Sound": "Lyd",
-  "Make colors audible": "Gør farverne hørbare",
   "Output": "Type",
   "Voice": "Stemme",
   "Tones": "Toner",
-  "Melodies": "Melodier"
+  "Melodies": "Melodier",
+  "Off": "Fra"
 }

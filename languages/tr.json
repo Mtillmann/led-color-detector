@@ -65,9 +65,9 @@
   "Remove the frame": "Çerçeveyi kaldır",
   "Install as an app: works offline, no account, no app store": "Uygulama olarak yükle: çevrimdışı çalışır, hesap ve uygulama mağazası gerekmez",
   "Sound": "Ses",
-  "Make colors audible": "Renkleri sesli bildir",
   "Output": "Tür",
   "Voice": "Konuşma",
   "Tones": "Tonlar",
-  "Melodies": "Melodiler"
+  "Melodies": "Melodiler",
+  "Off": "Kapalı"
 }

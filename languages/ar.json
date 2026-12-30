@@ -65,9 +65,9 @@
   "Remove the frame": "إزالة الإطار",
   "Install as an app: works offline, no account, no app store": "التثبيت كتطبيق: يعمل دون اتصال، بلا حساب، بلا متجر تطبيقات",
   "Sound": "الصوت",
-  "Make colors audible": "إعلان الألوان بالصوت",
   "Output": "النوع",
   "Voice": "صوت بشري",
   "Tones": "نغمات",
-  "Melodies": "ألحان"
+  "Melodies": "ألحان",
+  "Off": "إيقاف"
 }

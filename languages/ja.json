@@ -65,9 +65,9 @@
   "Remove the frame": "枠を削除",
   "Install as an app: works offline, no account, no app store": "アプリとしてインストール：オフラインで使え、アカウントもアプリストアも不要",
   "Sound": "音",
-  "Make colors audible": "色を音で知らせる",
   "Output": "種類",
   "Voice": "音声",
   "Tones": "単音",
-  "Melodies": "メロディー"
+  "Melodies": "メロディー",
+  "Off": "オフ"
 }

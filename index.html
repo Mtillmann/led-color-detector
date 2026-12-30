@@ -95,7 +95,11 @@ const canvas = document.querySelector('canvas'), video = document.querySelector(
 const context = canvas.getContext('2d');
 document.documentElement.lang = language;
 translate(document.body);
-const settings = { charts: false, fps: false, stats: false, slider: true, tracking: true, points: false, speech: false, output: 'speech', reaction: 'normal', frame: true, toasts: 'bottom', ...JSON.parse(localStorage.getItem('led-detector:settings')) };
+const settings = { charts: false, fps: false, stats: false, slider: true, tracking: true, points: false, output: 'off', reaction: 'normal', frame: true, toasts: 'bottom', ...JSON.parse(localStorage.getItem('led-detector:settings')) };
+if ('speech' in settings) { // from older versions
+  if (settings.output === 'off' || !settings.speech) settings.output = settings.speech ? 'speech' : 'off';
+  delete settings.speech;
+}
 if (!canSpeak && settings.output === 'speech') settings.output = 'tones';
 const track = createTracker(), followPoints = createPoints(), announce = createAnnouncer((words, isCurrent) => speak(words, showSpeechError, isCurrent)), sound = createSounder((color) => playSound(color, settings.output));
 let shown = [];
@@ -224,7 +228,7 @@ function showBubble(slider) {
 }
 
 function showSettings() {
-  muteButton.hidden = !settings.speech;
+  muteButton.hidden = settings.output === 'off';
   document.querySelector('#fps').hidden = !settings.fps && !settings.stats;
   document.querySelector('#brightness').hidden = !brightness || !settings.slider;
   for (const input of document.querySelectorAll('[data-setting]')) input.checked = settings[input.dataset.setting];
@@ -232,11 +236,10 @@ function showSettings() {
   for (const select of document.querySelectorAll('[data-toasts]')) select.value = settings.toasts;
   for (const select of document.querySelectorAll('[data-reaction]')) {
     select.value = settings.reaction;
-    select.closest('label').hidden = !settings.speech;
+    select.closest('label').hidden = settings.output === 'off';
   }
   for (const select of document.querySelectorAll('[data-output]')) {
     select.value = settings.output;
-    select.closest('label').hidden = !settings.speech;
     select.querySelector('[value=speech]').disabled = !canSpeak;
   }
   for (const select of document.querySelectorAll('[data-language]')) select.value = settings.language ?? '';
@@ -253,10 +256,6 @@ document.addEventListener('input', ({ target }) => {
   if (target.dataset.setting) {
     settings[target.dataset.setting] = target.checked;
     localStorage.setItem('led-detector:settings', JSON.stringify(settings));
-    if (target.dataset.setting === 'speech') {
-      if (target.checked) playExample(); // so that one hears whether it works
-      keepAwake();
-    }
   } else if ('toasts' in target.dataset) {
     settings.toasts = target.value;
     localStorage.setItem('led-detector:settings', JSON.stringify(settings));
@@ -264,7 +263,8 @@ document.addEventListener('input', ({ target }) => {
     settings.output = target.value;
     localStorage.setItem('led-detector:settings', JSON.stringify(settings));
     stopSpeaking();
-    playExample();
+    playExample(); // so that one hears whether it works
+    keepAwake();
   } else if ('reaction' in target.dataset) {
     settings.reaction = target.value;
     localStorage.setItem('led-detector:settings', JSON.stringify(settings));
@@ -483,7 +483,7 @@ function drawLabels(leds, now, width, height, points) {
   const { zoom, cutX, cutY } = view();
   const area = { left: cutX, top: cutY, right: width - cutX, bottom: height - cutY };
   leds = leds.filter(({ x, y }) => x >= area.left && x <= area.right && y >= area.top && y <= area.bottom);
-  if (settings.speech && !muted && soundAllowed()) (settings.output === 'speech' ? announce : sound)(leds, now, settings.reaction);
+  if (settings.output !== 'off' && !muted && soundAllowed()) (settings.output === 'speech' ? announce : sound)(leds, now, settings.reaction);
   area.bottom -= document.querySelector('#bar').offsetHeight / zoom;
   const size = 22 * Math.max(1, 1 / zoom); // readable on small screens, too
   context.font = `bold ${size}px system-ui, sans-serif`;
@@ -539,7 +539,7 @@ function soundAllowed() {
   return navigator.userActivation?.hasBeenActive ?? true;
 }
 function prepareSound() {
-  if (!settings.speech || soundAllowed()) return;
+  if (settings.output === 'off' || soundAllowed()) return;
   showToast('sound', t('Tap to unmute'));
   setMuted(true);
   document.addEventListener('click', () => {
@@ -552,7 +552,7 @@ function prepareSound() {
 function playExample() {
   for (const node of document.querySelectorAll('[data-speech-error]')) node.hidden = true;
   if (settings.output === 'speech') speak(['Green'], showSpeechError);
-  else playSound('Green', settings.output);
+  else if (settings.output !== 'off') playSound('Green', settings.output);
 }
 function showSpeechError() {
   for (const node of document.querySelectorAll('[data-speech-error]')) node.hidden = false;
@@ -563,7 +563,7 @@ let awake;
 async function keepAwake() {
   awake?.release();
   awake = null;
-  if (!settings.speech || document.hidden) return;
+  if (settings.output === 'off' || document.hidden) return;
   awake = await navigator.wakeLock?.request('screen').catch(() => null); // e.g. refused when the battery is low
 }
 
